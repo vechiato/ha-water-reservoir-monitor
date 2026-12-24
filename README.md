@@ -86,7 +86,7 @@ It needs numpy, which the Home Assistant container includes. Other install types
 
 ## Updating
 
-Install the new version, then restart Home Assistant. If you rename the integration's entities, reload it under Settings → Devices & services so the dashboard follows.
+Install the new version, then restart Home Assistant. If Home Assistant or you rename the integration's entities, for example by choosing an area for the device during setup, refresh the dashboard page to see them.
 
 ## Tests and linting
 

@@ -9,6 +9,8 @@ from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.statistics import statistics_during_period
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.json import json_bytes
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.components.recorder.common import async_wait_recording_done
@@ -131,3 +133,15 @@ async def test_dashboard(hass: HomeAssistant, gov_uk: Callable, reservoirs: list
     assert URL in hass.data["frontend_panels"]
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert URL not in hass.data["frontend_panels"]
+
+
+async def test_dashboard_follows_renamed_entities(hass: HomeAssistant, gov_uk: Callable) -> None:
+    """Choosing an area at the end of setup makes Home Assistant rename the entities."""
+    gov_uk()
+    await _setup(hass, [])
+    dashboard = hass.data[LOVELACE_DATA].dashboards[URL]
+    er.async_get(hass).async_update_entity(f"{E}percent_full", new_entity_id="sensor.garden_percent_full")
+    await hass.async_block_till_done()
+    gauge = (await dashboard.async_load(False))["views"][0]["sections"][0]["cards"][1]
+    assert gauge["entity"] == "sensor.garden_percent_full"
+    assert b"sensor.garden_percent_full" in json_bytes(await dashboard.async_json(False))  # what the browser gets

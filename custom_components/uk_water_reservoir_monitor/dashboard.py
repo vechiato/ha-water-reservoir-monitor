@@ -16,22 +16,22 @@ HISTORY_DAYS = 180
 
 
 class _Dashboard(LovelaceConfig):
-    """Read-only dashboard built at setup (reload the integration after renaming entities)."""
+    """Read-only. Built each time it is opened: choosing an area after setup renames the entities."""
 
     mode = "yaml"
 
-    def __init__(self, hass: HomeAssistant, config: dict) -> None:
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         super().__init__(hass, URL, {"mode": "yaml"})
-        self._config, self._json = config, json_fragment(json_bytes(config))
+        self._entry = entry
 
     async def async_get_info(self) -> dict:
-        return {"mode": self.mode, "views": len(self._config["views"])}
+        return {"mode": self.mode, "views": len(build(self.hass, self._entry)["views"])}
 
     async def async_load(self, force: bool) -> dict:
-        return self._config
+        return build(self.hass, self._entry)
 
     async def async_json(self, force: bool) -> json_fragment:
-        return self._json
+        return json_fragment(json_bytes(await self.async_load(force)))
 
 
 def _chart(title: str, entities: list[dict]) -> dict:
@@ -99,7 +99,7 @@ def build(hass: HomeAssistant, entry: ConfigEntry) -> dict:
 def register(hass: HomeAssistant, entry: ConfigEntry) -> None:
     # Mirrors how lovelace registers its own dashboards. LOVELACE_DATA and LovelaceConfig
     # are internal API, so if a HA update breaks this, only the dashboard is lost.
-    hass.data[LOVELACE_DATA].dashboards[URL] = _Dashboard(hass, build(hass, entry))
+    hass.data[LOVELACE_DATA].dashboards[URL] = _Dashboard(hass, entry)
     frontend.async_register_built_in_panel(
         hass,
         "lovelace",

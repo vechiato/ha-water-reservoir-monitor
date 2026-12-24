@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 The first release is England only. Scotland follows if Scottish Water allows it. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: v0.1.2, 24 December 2026. England is complete. Scotland is on hold.
+Status: v0.1.3, 24 December 2026. England is complete. Scotland is on hold.
 
 ## Countries
 
