@@ -16,6 +16,7 @@ from custom_components.uk_water_reservoir_monitor import map_reader
 from custom_components.uk_water_reservoir_monitor.const import DEFAULT_RESERVOIRS, DOMAIN
 from custom_components.uk_water_reservoir_monitor.coordinator import STALE_ISSUE
 from custom_components.uk_water_reservoir_monitor.england import API, COLLECTION
+from custom_components.uk_water_reservoir_monitor.history import UNITS
 
 from .conftest import FIX
 
@@ -24,13 +25,15 @@ STORE = f"{DOMAIN}.england"
 
 
 @pytest.fixture(autouse=True)
-def setup(enable_custom_integrations: None, freezer: FrozenDateTimeFactory) -> None:
+def setup(recorder_mock: None, enable_custom_integrations: None, freezer: FrozenDateTimeFactory) -> None:
     freezer.move_to("2026-12-24T12:00:00+00:00")
 
 
 @pytest.fixture
 def entry(hass: HomeAssistant) -> MockConfigEntry:
-    entry = MockConfigEntry(domain=DOMAIN, options={"reservoirs": [*DEFAULT_RESERVOIRS, "Vyrnwy", "Farmoor"]})
+    reservoirs = [*DEFAULT_RESERVOIRS, "Vyrnwy", "Farmoor"]
+    # History already imported, so these tests only see the regular update.
+    entry = MockConfigEntry(domain=DOMAIN, data={"imported": [*UNITS, *reservoirs]}, options={"reservoirs": reservoirs})
     entry.add_to_hass(hass)
     return entry
 
@@ -82,7 +85,7 @@ async def test_sensors(hass: HomeAssistant, entry: MockConfigEntry, gov_uk: Call
         "farmoor": "98",
     }
     farmoor = hass.states.get(f"{E}farmoor").attributes
-    assert (farmoor["band"], farmoor["change"], farmoor["week_ending"]) == ("notably high", None, "2026-12-22")
+    assert (farmoor["band"], farmoor["change"], farmoor["week_ending"]) == ("notably high", 6, "2026-12-22")
     assert hass_storage[STORE]["data"]["reservoirs"]["Farmoor"]["value"] == 98
 
     assert await hass.config_entries.async_unload(entry.entry_id)

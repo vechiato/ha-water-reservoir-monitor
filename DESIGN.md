@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 Build order: England first, then Scotland before the first public release. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: 24 December 2026. England sensors work. History, dashboard and Scotland are next.
+Status: 24 December 2026. England sensors, history and dashboard work. Scotland is next.
 
 ## Countries
 
@@ -96,7 +96,7 @@ If the last good map is more than 42 days old, raise a Home Assistant repair not
 
 ## History
 
-Ship `reservoir_history.csv` (23 weeks x 31 reservoirs) and import it on first setup. Weeks published after the release are read from GOV.UK. Values are repeated daily between reports so charts have no gaps.
+Ship `reservoir_history.csv` (23 weeks x 31 reservoirs) and `england_history.csv` (26 weeks of report values) and import them on first setup, and for each reservoir added later. They also give the first live week something to compare with. Weeks published after the release are read from GOV.UK. Values are repeated daily between reports so charts have no gaps.
 
 ## Dashboard
 

@@ -3,6 +3,7 @@
   "name": "UK Water Reservoir Monitor",
   "codeowners": ["@vechiato"],
   "config_flow": true,
+  "dependencies": ["frontend", "lovelace", "recorder"],
   "documentation": "https://github.com/vechiato/ha-water-reservoir-monitor",
   "integration_type": "service",
   "iot_class": "cloud_polling",

@@ -52,6 +52,14 @@ SENSORS = [
 ]
 
 
+def reservoir_key(reservoir: str) -> str:
+    return f"reservoir_{slugify(reservoir)}"
+
+
+def unique_id(key: str) -> str:
+    return f"{DOMAIN}_england_{key}"
+
+
 def label(reservoir: str) -> str:
     return f"{reservoir} (Wales)" if reservoir in IN_WALES else reservoir
 
@@ -77,7 +85,7 @@ class EnglandSensor(CoordinatorEntity, SensorEntity):
     def __init__(self, coordinator, description):
         super().__init__(coordinator)
         self.entity_description = description
-        self._attr_unique_id = f"{DOMAIN}_england_{description.key}"
+        self._attr_unique_id = unique_id(description.key)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, "england")},
             name="England reservoirs",
@@ -108,7 +116,7 @@ class ReservoirSensor(EnglandSensor):
         super().__init__(
             coordinator,
             SensorEntityDescription(
-                key=f"reservoir_{slugify(reservoir)}",
+                key=reservoir_key(reservoir),
                 name=label(reservoir),
                 native_unit_of_measurement=PERCENTAGE,
                 state_class=M,

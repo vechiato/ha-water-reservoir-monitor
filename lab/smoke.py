@@ -54,5 +54,24 @@ async def main():
                 extra = {k: a.get(k) for k in ("band", "change", "week_ending")}
                 print(f"  {st['entity_id']:50} {st['state']:>12} {a.get('unit_of_measurement', ''):10} {extra}")
 
+        async with s.ws_connect(f"{BASE}/api/websocket") as ws:
+
+            async def call(n, **msg):
+                await ws.send_json({"id": n, **msg})
+                return (await ws.receive_json()).get("result")
+
+            await ws.receive_json()
+            await ws.send_json({"type": "auth", "access_token": h["Authorization"].split()[1]})
+            await ws.receive_json()
+            config = await call(1, type="lovelace/config", url_path="uk-water-reservoirs")
+            print("dashboard sections:", config and len(config["views"][0]["sections"]))
+            ids = [x["entity_id"] for x in states if x["entity_id"].startswith("sensor.england_reservoirs")]
+            start = "2026-06-01T00:00:00Z"
+            stats = await call(
+                2, type="recorder/statistics_during_period", start_time=start, statistic_ids=ids, period="day"
+            )
+            for i, rows in stats.items():
+                print(f"  {i:50} {len(rows)} days of history, first {rows[0]['mean']}, last {rows[-1]['mean']}")
+
 
 asyncio.run(main())

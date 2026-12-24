@@ -1,7 +1,9 @@
 """Environment Agency weekly drought report for England: fetch and parse. No Home Assistant imports."""
 
+import csv
 import datetime as dt
 import html
+from pathlib import Path
 import re
 
 import aiohttp
@@ -65,26 +67,35 @@ EMPTY: dict = {"map_url": None, "values": {}, "reservoirs": {}}
 MAX_LAG = dt.timedelta(days=14)  # reports come out 2 or 3 days after the week they cover
 
 
+def all_series(collection, since=""):
+    """Addresses of the report series updated on or after `since`, oldest first."""
+    series = [
+        d
+        for d in collection["links"].get("documents", [])
+        if d["title"].startswith(SERIES_TITLE) and not d.get("withdrawn") and d["public_updated_at"] >= since
+    ]
+    return [d["base_path"] for d in sorted(series, key=lambda d: d["public_updated_at"])]
+
+
 def newest_series(collection):
     """Address of the report series updated last, or None."""
     # shortcut: an edit to an old series after a new one starts wins until the next weekly report,
     # compare the newest report of each series if that ever happens.
-    series = [
-        d
-        for d in collection["links"].get("documents", [])
-        if d["title"].startswith(SERIES_TITLE) and not d.get("withdrawn")
-    ]
-    return max(series, key=lambda d: d["public_updated_at"])["base_path"] if series else None
+    return next(reversed(all_series(collection)), None)
 
 
-def newest_report(index):
-    """(address, last day of the period it covers) of the newest report in a series, or None."""
+def all_reports(index):
+    """(address, last day of the period it covers) of every report in a series, oldest first."""
     reports = []
     for a in index["details"]["attachments"]:
         m = re.search(rf"{_DATE}$", a["title"].strip())
         if a["attachment_type"] == "html" and m and m[3] and (end := _date(m.groups(), dt.date.max)):
             reports.append((a["url"], end))
-    return max(reports, key=lambda r: r[1], default=None)
+    return sorted(reports, key=lambda r: r[1])
+
+
+def newest_report(index):
+    return next(reversed(all_reports(index)), None)
 
 
 def _date(parts, latest):
@@ -168,15 +179,33 @@ async def _get(session, url):
     return resp
 
 
-async def fetch_report(session):
+async def _get_json(session, path):
+    return await (await _get(session, API + path)).json()
+
+
+async def _fetch_report(session, url, period_end):
+    return parse_report((await _get_json(session, url))["details"]["body"], period_end)
+
+
+async def fetch_newest(session):
     """The newest report, parsed. LookupError if GOV.UK no longer lists one."""
-    if not (series := newest_series(await (await _get(session, API + COLLECTION)).json())):
+    if not (series := newest_series(await _get_json(session, COLLECTION))):
         raise LookupError("no drought report series in the GOV.UK collection")
-    if not (newest := newest_report(await (await _get(session, API + series)).json())):
+    if not (newest := newest_report(await _get_json(session, series))):
         raise LookupError(f"no reports in {series}")
-    url, period_end = newest
-    report = await (await _get(session, API + url)).json()
-    return parse_report(report["details"]["body"], period_end)
+    return await _fetch_report(session, *newest)
+
+
+async def fetch_after(session, week):
+    """Reports for the weeks after `week`, parsed, oldest first."""
+    reports = []
+    for series in all_series(await _get_json(session, COLLECTION), week.isoformat()):
+        for url, period_end in all_reports(await _get_json(session, series)):
+            if period_end > week:
+                report = await _fetch_report(session, url, period_end)
+                if report["week_ending"] and report["week_ending"] > week:
+                    reports.append(report)
+    return sorted(reports, key=lambda r: r["week_ending"])
 
 
 async def fetch_map(session, url):
@@ -220,7 +249,34 @@ def merge(old, report, reservoirs):
         percents = [p for p, _ in reservoirs.values()]
         if None not in percents:
             new["values"]["under_50"] = value(sum(p < 50 for p in percents))
-            new["values"]["exceptionally_low"] = value(
-                sum(band == "exceptionally low" for _, band in reservoirs.values())
-            )
+            bands = [band for _, band in reservoirs.values()]
+            if all(bands):  # the history has none for 21 July 2026
+                new["values"]["exceptionally_low"] = value(bands.count("exceptionally low"))
     return new
+
+
+def load_history():
+    """[(report, reservoirs or None)] for every week shipped with the integration, oldest first."""
+    here = Path(__file__).parent
+    maps: dict = {}
+    with (here / "reservoir_history.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            maps.setdefault(r["week_ending"], {})[r["reservoir"]] = (int(r["percent_full"]), r["band"] or None)
+    with (here / "england_history.csv").open(encoding="utf-8") as f:
+        return [
+            (
+                {"map_url": None, "week_ending": dt.date.fromisoformat(r["week_ending"])}
+                | {k: float(r[k]) if r[k] else None for k in ("england_percent", "vs_average_points")},
+                maps.get(r["week_ending"]),
+            )
+            for r in csv.DictReader(f)
+        ]
+
+
+def replay(history):
+    """[(week, last good values)] as an install running all along would have had them."""
+    states, state = [], EMPTY
+    for report, reservoirs in history:
+        state = merge(state, report, reservoirs)
+        states.append((report["week_ending"], state))
+    return states

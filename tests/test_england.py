@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from custom_components.uk_water_reservoir_monitor import england
 from custom_components.uk_water_reservoir_monitor.england import (
     EMPTY,
     counts_agree,
@@ -17,9 +18,10 @@ from custom_components.uk_water_reservoir_monitor.england import (
 )
 
 FIX = Path(__file__).parent / "fixtures"
-STATED = list(csv.DictReader((FIX / "report_text.csv").open()))
+DATA = Path(england.__file__).parent
+STATED = list(csv.DictReader((DATA / "england_history.csv").open()))
 HISTORY: dict = {}
-for row in csv.DictReader((FIX / "reservoir_history.csv").open()):
+for row in csv.DictReader((DATA / "reservoir_history.csv").open()):
     HISTORY.setdefault(row["week_ending"], {})[row["reservoir"]] = (int(row["percent_full"]), row["band"])
 MAPS = {m["week_ending"]: m["file"] for m in csv.DictReader((FIX / "maps.csv").open())}
 SERIES = "/government/publications/dry-weather-and-drought-in-england-2026-summary-reports"

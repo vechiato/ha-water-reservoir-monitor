@@ -13,7 +13,7 @@ from custom_components.uk_water_reservoir_monitor import map_reader as mr
 FIX = Path(__file__).parent / "fixtures"
 MAPS = list(csv.DictReader((FIX / "maps.csv").open()))
 EXPECTED: dict = {}
-for row in csv.DictReader((FIX / "reservoir_history.csv").open()):
+for row in csv.DictReader((Path(mr.__file__).with_name("reservoir_history.csv")).open()):
     EXPECTED.setdefault(row["week_ending"], {})[row["reservoir"]] = (int(row["percent_full"]), row["band"])
 SAMPLES = mr.load_samples()
 # February 2026 monthly map, read by eye: centres in its own pixels, percent and band.
