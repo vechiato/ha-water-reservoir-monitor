@@ -22,6 +22,9 @@ Home Assistant custom integration for UK reservoir levels, one device per countr
 - `tests/fixtures/maps.csv`: week ending date and format for each file.
 - `custom_components/uk_water_reservoir_monitor/reservoir_history.csv`: correct values for every map. Also the history to import on first setup. 21 July has no bands.
 - `custom_components/uk_water_reservoir_monitor/england_history.csv`: values from the report prose, also imported. Blank means not stated.
+- `custom_components/uk_water_reservoir_monitor/zones.py`: suggests reservoirs at setup by finding the home location in `zones.json`. A list means suggested, an empty list means checked with no reservoir on the map, `None` means not known.
+- `docs/zone_reservoirs.csv`: the source for `zones.json`, one row per water resource zone with its evidence. `stated` and `none` rows ship, `inferred` rows do not. Never add a link without a water company source.
+- `lab/build_zones.py`: rebuilds `zones.json` from that table and the Environment Agency zone map. Do not edit `zones.json` by hand.
 - Run tests with `uv run pytest`, and lint with `uv run pre-commit run --all-files`.
 
 ## Facts worth knowing
