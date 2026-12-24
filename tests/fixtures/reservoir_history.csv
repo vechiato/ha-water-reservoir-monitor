@@ -1,0 +1,714 @@
+week_ending,reservoir,percent_full,band
+2026-07-21,Kielder,85,
+2026-07-21,Teesdale Group,70,
+2026-07-21,Haweswater and Thirlmere,67,
+2026-07-21,Yorkshire Supply Group,68,
+2026-07-21,Pennines Group,64,
+2026-07-21,Derwent Valley,67,
+2026-07-21,Carsington & Ogston,83,
+2026-07-21,Dee System,80,
+2026-07-21,Vyrnwy,85,
+2026-07-21,Clywedog,76,
+2026-07-21,Elan Valley Group,73,
+2026-07-21,Blithfield,67,
+2026-07-21,Dove Group,80,
+2026-07-21,Rutland,84,
+2026-07-21,Draycote,84,
+2026-07-21,Grafham,81,
+2026-07-21,Lower Lee Group,85,
+2026-07-21,Farmoor,97,
+2026-07-21,Lower Thames Group,78,
+2026-07-21,Abberton,74,
+2026-07-21,Hanningfield,70,
+2026-07-21,Blagdon,59,
+2026-07-21,Chew Valley,74,
+2026-07-21,Bough Beech,73,
+2026-07-21,Ardingly,71,
+2026-07-21,Bewl,72,
+2026-07-21,Wimbleball,57,
+2026-07-21,Clatworthy,59,
+2026-07-21,Roadford,75,
+2026-07-21,Colliford,67,
+2026-07-21,Stithians,64,
+2026-07-28,Kielder,84,below normal
+2026-07-28,Teesdale Group,65,below normal
+2026-07-28,Haweswater and Thirlmere,62,below normal
+2026-07-28,Yorkshire Supply Group,64,below normal
+2026-07-28,Pennines Group,61,below normal
+2026-07-28,Derwent Valley,64,below normal
+2026-07-28,Carsington & Ogston,81,below normal
+2026-07-28,Dee System,76,below normal
+2026-07-28,Vyrnwy,82,normal
+2026-07-28,Clywedog,69,notably low
+2026-07-28,Elan Valley Group,69,below normal
+2026-07-28,Blithfield,63,notably low
+2026-07-28,Dove Group,77,notably low
+2026-07-28,Rutland,82,below normal
+2026-07-28,Draycote,83,normal
+2026-07-28,Grafham,78,notably low
+2026-07-28,Lower Lee Group,84,below normal
+2026-07-28,Farmoor,94,below normal
+2026-07-28,Lower Thames Group,74,notably low
+2026-07-28,Abberton,71,below normal
+2026-07-28,Hanningfield,65,exceptionally low
+2026-07-28,Blagdon,56,exceptionally low
+2026-07-28,Chew Valley,72,normal
+2026-07-28,Bough Beech,70,normal
+2026-07-28,Ardingly,66,notably low
+2026-07-28,Bewl,70,normal
+2026-07-28,Wimbleball,54,exceptionally low
+2026-07-28,Clatworthy,56,notably low
+2026-07-28,Roadford,71,normal
+2026-07-28,Colliford,64,below normal
+2026-07-28,Stithians,60,below normal
+2026-08-04,Kielder,82,notably low
+2026-08-04,Teesdale Group,63,below normal
+2026-08-04,Haweswater and Thirlmere,58,below normal
+2026-08-04,Yorkshire Supply Group,61,below normal
+2026-08-04,Pennines Group,58,below normal
+2026-08-04,Derwent Valley,60,notably low
+2026-08-04,Carsington & Ogston,79,below normal
+2026-08-04,Dee System,73,below normal
+2026-08-04,Vyrnwy,80,normal
+2026-08-04,Clywedog,62,exceptionally low
+2026-08-04,Elan Valley Group,66,below normal
+2026-08-04,Blithfield,60,notably low
+2026-08-04,Dove Group,74,exceptionally low
+2026-08-04,Rutland,80,below normal
+2026-08-04,Draycote,82,normal
+2026-08-04,Grafham,75,notably low
+2026-08-04,Lower Lee Group,80,below normal
+2026-08-04,Farmoor,90,below normal
+2026-08-04,Lower Thames Group,71,notably low
+2026-08-04,Abberton,68,below normal
+2026-08-04,Hanningfield,60,exceptionally low
+2026-08-04,Blagdon,54,exceptionally low
+2026-08-04,Chew Valley,69,normal
+2026-08-04,Bough Beech,68,normal
+2026-08-04,Ardingly,61,notably low
+2026-08-04,Bewl,67,normal
+2026-08-04,Wimbleball,50,exceptionally low
+2026-08-04,Clatworthy,52,notably low
+2026-08-04,Roadford,68,normal
+2026-08-04,Colliford,61,below normal
+2026-08-04,Stithians,55,below normal
+2026-08-11,Kielder,81,notably low
+2026-08-11,Teesdale Group,61,below normal
+2026-08-11,Haweswater and Thirlmere,54,notably low
+2026-08-11,Yorkshire Supply Group,58,below normal
+2026-08-11,Pennines Group,55,below normal
+2026-08-11,Derwent Valley,57,notably low
+2026-08-11,Carsington & Ogston,76,below normal
+2026-08-11,Dee System,69,below normal
+2026-08-11,Vyrnwy,77,normal
+2026-08-11,Clywedog,56,exceptionally low
+2026-08-11,Elan Valley Group,62,below normal
+2026-08-11,Blithfield,57,notably low
+2026-08-11,Dove Group,69,exceptionally low
+2026-08-11,Rutland,78,notably low
+2026-08-11,Draycote,80,normal
+2026-08-11,Grafham,73,notably low
+2026-08-11,Lower Lee Group,76,below normal
+2026-08-11,Farmoor,86,below normal
+2026-08-11,Lower Thames Group,68,notably low
+2026-08-11,Abberton,64,below normal
+2026-08-11,Hanningfield,56,exceptionally low
+2026-08-11,Blagdon,54,below normal
+2026-08-11,Chew Valley,65,below normal
+2026-08-11,Bough Beech,65,below normal
+2026-08-11,Ardingly,56,notably low
+2026-08-11,Bewl,64,normal
+2026-08-11,Wimbleball,46,exceptionally low
+2026-08-11,Clatworthy,48,exceptionally low
+2026-08-11,Roadford,64,normal
+2026-08-11,Colliford,58,below normal
+2026-08-11,Stithians,52,below normal
+2026-08-18,Kielder,79,notably low
+2026-08-18,Teesdale Group,57,notably low
+2026-08-18,Haweswater and Thirlmere,50,notably low
+2026-08-18,Yorkshire Supply Group,54,below normal
+2026-08-18,Pennines Group,51,notably low
+2026-08-18,Derwent Valley,53,notably low
+2026-08-18,Carsington & Ogston,73,notably low
+2026-08-18,Dee System,66,notably low
+2026-08-18,Vyrnwy,75,normal
+2026-08-18,Clywedog,48,exceptionally low
+2026-08-18,Elan Valley Group,58,below normal
+2026-08-18,Blithfield,53,exceptionally low
+2026-08-18,Dove Group,64,exceptionally low
+2026-08-18,Rutland,76,notably low
+2026-08-18,Draycote,78,normal
+2026-08-18,Grafham,70,exceptionally low
+2026-08-18,Lower Lee Group,72,notably low
+2026-08-18,Farmoor,83,notably low
+2026-08-18,Lower Thames Group,65,notably low
+2026-08-18,Abberton,61,below normal
+2026-08-18,Hanningfield,52,exceptionally low
+2026-08-18,Blagdon,53,below normal
+2026-08-18,Chew Valley,61,below normal
+2026-08-18,Bough Beech,62,below normal
+2026-08-18,Ardingly,49,notably low
+2026-08-18,Bewl,62,below normal
+2026-08-18,Wimbleball,43,exceptionally low
+2026-08-18,Clatworthy,44,exceptionally low
+2026-08-18,Roadford,61,below normal
+2026-08-18,Colliford,55,notably low
+2026-08-18,Stithians,47,notably low
+2026-08-25,Kielder,78,notably low
+2026-08-25,Teesdale Group,54,notably low
+2026-08-25,Haweswater and Thirlmere,48,notably low
+2026-08-25,Yorkshire Supply Group,51,below normal
+2026-08-25,Pennines Group,49,notably low
+2026-08-25,Derwent Valley,50,notably low
+2026-08-25,Carsington & Ogston,70,notably low
+2026-08-25,Dee System,62,notably low
+2026-08-25,Vyrnwy,72,normal
+2026-08-25,Clywedog,42,exceptionally low
+2026-08-25,Elan Valley Group,55,below normal
+2026-08-25,Blithfield,51,exceptionally low
+2026-08-25,Dove Group,61,exceptionally low
+2026-08-25,Rutland,74,exceptionally low
+2026-08-25,Draycote,77,normal
+2026-08-25,Grafham,67,exceptionally low
+2026-08-25,Lower Lee Group,69,notably low
+2026-08-25,Farmoor,79,notably low
+2026-08-25,Lower Thames Group,62,notably low
+2026-08-25,Abberton,57,notably low
+2026-08-25,Hanningfield,49,exceptionally low
+2026-08-25,Blagdon,53,below normal
+2026-08-25,Chew Valley,58,below normal
+2026-08-25,Bough Beech,60,below normal
+2026-08-25,Ardingly,44,exceptionally low
+2026-08-25,Bewl,59,below normal
+2026-08-25,Wimbleball,37,exceptionally low
+2026-08-25,Clatworthy,40,exceptionally low
+2026-08-25,Roadford,57,below normal
+2026-08-25,Colliford,52,notably low
+2026-08-25,Stithians,43,notably low
+2026-09-01,Kielder,77,notably low
+2026-09-01,Teesdale Group,51,notably low
+2026-09-01,Haweswater and Thirlmere,43,exceptionally low
+2026-09-01,Yorkshire Supply Group,49,notably low
+2026-09-01,Pennines Group,48,notably low
+2026-09-01,Derwent Valley,48,notably low
+2026-09-01,Carsington & Ogston,69,notably low
+2026-09-01,Dee System,59,notably low
+2026-09-01,Vyrnwy,70,normal
+2026-09-01,Clywedog,40,exceptionally low
+2026-09-01,Elan Valley Group,52,below normal
+2026-09-01,Blithfield,50,notably low
+2026-09-01,Dove Group,60,exceptionally low
+2026-09-01,Rutland,73,exceptionally low
+2026-09-01,Draycote,76,below normal
+2026-09-01,Grafham,65,exceptionally low
+2026-09-01,Lower Lee Group,69,notably low
+2026-09-01,Farmoor,76,notably low
+2026-09-01,Lower Thames Group,60,notably low
+2026-09-01,Abberton,55,notably low
+2026-09-01,Hanningfield,48,exceptionally low
+2026-09-01,Blagdon,53,below normal
+2026-09-01,Chew Valley,55,below normal
+2026-09-01,Bough Beech,58,below normal
+2026-09-01,Ardingly,38,exceptionally low
+2026-09-01,Bewl,58,below normal
+2026-09-01,Wimbleball,34,exceptionally low
+2026-09-01,Clatworthy,38,exceptionally low
+2026-09-01,Roadford,55,below normal
+2026-09-01,Colliford,49,notably low
+2026-09-01,Stithians,40,notably low
+2026-09-08,Kielder,76,notably low
+2026-09-08,Teesdale Group,51,notably low
+2026-09-08,Haweswater and Thirlmere,42,exceptionally low
+2026-09-08,Yorkshire Supply Group,48,notably low
+2026-09-08,Pennines Group,50,notably low
+2026-09-08,Derwent Valley,47,notably low
+2026-09-08,Carsington & Ogston,68,notably low
+2026-09-08,Dee System,58,notably low
+2026-09-08,Vyrnwy,69,normal
+2026-09-08,Clywedog,41,exceptionally low
+2026-09-08,Elan Valley Group,50,below normal
+2026-09-08,Blithfield,50,notably low
+2026-09-08,Dove Group,60,exceptionally low
+2026-09-08,Rutland,72,exceptionally low
+2026-09-08,Draycote,76,normal
+2026-09-08,Grafham,65,notably low
+2026-09-08,Lower Lee Group,70,below normal
+2026-09-08,Farmoor,76,notably low
+2026-09-08,Lower Thames Group,58,notably low
+2026-09-08,Abberton,52,notably low
+2026-09-08,Hanningfield,47,exceptionally low
+2026-09-08,Blagdon,53,below normal
+2026-09-08,Chew Valley,52,notably low
+2026-09-08,Bough Beech,56,below normal
+2026-09-08,Ardingly,36,exceptionally low
+2026-09-08,Bewl,56,below normal
+2026-09-08,Wimbleball,31,exceptionally low
+2026-09-08,Clatworthy,35,exceptionally low
+2026-09-08,Roadford,52,below normal
+2026-09-08,Colliford,47,notably low
+2026-09-08,Stithians,37,notably low
+2026-09-15,Kielder,76,notably low
+2026-09-15,Teesdale Group,51,notably low
+2026-09-15,Haweswater and Thirlmere,42,notably low
+2026-09-15,Yorkshire Supply Group,47,notably low
+2026-09-15,Pennines Group,51,notably low
+2026-09-15,Derwent Valley,46,below normal
+2026-09-15,Carsington & Ogston,68,notably low
+2026-09-15,Dee System,56,notably low
+2026-09-15,Vyrnwy,68,normal
+2026-09-15,Clywedog,42,exceptionally low
+2026-09-15,Elan Valley Group,51,below normal
+2026-09-15,Blithfield,49,notably low
+2026-09-15,Dove Group,58,exceptionally low
+2026-09-15,Rutland,71,notably low
+2026-09-15,Draycote,75,normal
+2026-09-15,Grafham,63,notably low
+2026-09-15,Lower Lee Group,71,below normal
+2026-09-15,Farmoor,75,notably low
+2026-09-15,Lower Thames Group,57,notably low
+2026-09-15,Abberton,50,notably low
+2026-09-15,Hanningfield,45,exceptionally low
+2026-09-15,Blagdon,53,normal
+2026-09-15,Chew Valley,48,notably low
+2026-09-15,Bough Beech,52,below normal
+2026-09-15,Ardingly,33,exceptionally low
+2026-09-15,Bewl,54,below normal
+2026-09-15,Wimbleball,28,exceptionally low
+2026-09-15,Clatworthy,33,exceptionally low
+2026-09-15,Roadford,49,notably low
+2026-09-15,Colliford,45,notably low
+2026-09-15,Stithians,34,notably low
+2026-09-22,Kielder,78,notably low
+2026-09-22,Teesdale Group,51,notably low
+2026-09-22,Haweswater and Thirlmere,44,notably low
+2026-09-22,Yorkshire Supply Group,48,below normal
+2026-09-22,Pennines Group,54,notably low
+2026-09-22,Derwent Valley,45,below normal
+2026-09-22,Carsington & Ogston,66,notably low
+2026-09-22,Dee System,58,notably low
+2026-09-22,Vyrnwy,72,normal
+2026-09-22,Clywedog,46,notably low
+2026-09-22,Elan Valley Group,52,below normal
+2026-09-22,Blithfield,48,notably low
+2026-09-22,Dove Group,56,exceptionally low
+2026-09-22,Rutland,70,notably low
+2026-09-22,Draycote,73,below normal
+2026-09-22,Grafham,62,notably low
+2026-09-22,Lower Lee Group,70,below normal
+2026-09-22,Farmoor,73,notably low
+2026-09-22,Lower Thames Group,56,notably low
+2026-09-22,Abberton,48,notably low
+2026-09-22,Hanningfield,43,exceptionally low
+2026-09-22,Blagdon,52,normal
+2026-09-22,Chew Valley,43,notably low
+2026-09-22,Bough Beech,52,below normal
+2026-09-22,Ardingly,30,exceptionally low
+2026-09-22,Bewl,52,below normal
+2026-09-22,Wimbleball,24,exceptionally low
+2026-09-22,Clatworthy,30,exceptionally low
+2026-09-22,Roadford,46,notably low
+2026-09-22,Colliford,42,notably low
+2026-09-22,Stithians,31,notably low
+2026-09-29,Kielder,77,notably low
+2026-09-29,Teesdale Group,50,notably low
+2026-09-29,Haweswater and Thirlmere,42,notably low
+2026-09-29,Yorkshire Supply Group,46,notably low
+2026-09-29,Pennines Group,53,notably low
+2026-09-29,Derwent Valley,43,below normal
+2026-09-29,Carsington & Ogston,65,notably low
+2026-09-29,Dee System,57,notably low
+2026-09-29,Vyrnwy,70,normal
+2026-09-29,Clywedog,47,notably low
+2026-09-29,Elan Valley Group,50,below normal
+2026-09-29,Blithfield,47,notably low
+2026-09-29,Dove Group,53,exceptionally low
+2026-09-29,Rutland,69,notably low
+2026-09-29,Draycote,72,below normal
+2026-09-29,Grafham,60,notably low
+2026-09-29,Lower Lee Group,69,below normal
+2026-09-29,Farmoor,70,notably low
+2026-09-29,Lower Thames Group,54,below normal
+2026-09-29,Abberton,45,notably low
+2026-09-29,Hanningfield,41,exceptionally low
+2026-09-29,Blagdon,52,normal
+2026-09-29,Chew Valley,40,exceptionally low
+2026-09-29,Bough Beech,50,below normal
+2026-09-29,Ardingly,23,exceptionally low
+2026-09-29,Bewl,50,below normal
+2026-09-29,Wimbleball,21,exceptionally low
+2026-09-29,Clatworthy,28,exceptionally low
+2026-09-29,Roadford,43,notably low
+2026-09-29,Colliford,39,notably low
+2026-09-29,Stithians,27,notably low
+2026-10-06,Kielder,78,below normal
+2026-10-06,Teesdale Group,49,notably low
+2026-10-06,Haweswater and Thirlmere,42,notably low
+2026-10-06,Yorkshire Supply Group,43,notably low
+2026-10-06,Pennines Group,52,exceptionally low
+2026-10-06,Derwent Valley,40,notably low
+2026-10-06,Carsington & Ogston,63,notably low
+2026-10-06,Dee System,56,notably low
+2026-10-06,Vyrnwy,69,normal
+2026-10-06,Clywedog,48,notably low
+2026-10-06,Elan Valley Group,49,below normal
+2026-10-06,Blithfield,45,notably low
+2026-10-06,Dove Group,50,exceptionally low
+2026-10-06,Rutland,68,notably low
+2026-10-06,Draycote,71,below normal
+2026-10-06,Grafham,58,notably low
+2026-10-06,Lower Lee Group,69,below normal
+2026-10-06,Farmoor,67,notably low
+2026-10-06,Lower Thames Group,52,notably low
+2026-10-06,Abberton,42,exceptionally low
+2026-10-06,Hanningfield,38,exceptionally low
+2026-10-06,Blagdon,51,normal
+2026-10-06,Chew Valley,39,notably low
+2026-10-06,Bough Beech,48,below normal
+2026-10-06,Ardingly,20,exceptionally low
+2026-10-06,Bewl,48,below normal
+2026-10-06,Wimbleball,18,exceptionally low
+2026-10-06,Clatworthy,26,exceptionally low
+2026-10-06,Roadford,40,notably low
+2026-10-06,Colliford,37,exceptionally low
+2026-10-06,Stithians,24,notably low
+2026-10-13,Kielder,78,below normal
+2026-10-13,Teesdale Group,52,notably low
+2026-10-13,Haweswater and Thirlmere,45,notably low
+2026-10-13,Yorkshire Supply Group,44,notably low
+2026-10-13,Pennines Group,55,exceptionally low
+2026-10-13,Derwent Valley,40,notably low
+2026-10-13,Carsington & Ogston,61,notably low
+2026-10-13,Dee System,59,notably low
+2026-10-13,Vyrnwy,70,normal
+2026-10-13,Clywedog,51,notably low
+2026-10-13,Elan Valley Group,48,below normal
+2026-10-13,Blithfield,44,notably low
+2026-10-13,Dove Group,47,exceptionally low
+2026-10-13,Rutland,66,exceptionally low
+2026-10-13,Draycote,70,below normal
+2026-10-13,Grafham,57,exceptionally low
+2026-10-13,Lower Lee Group,69,below normal
+2026-10-13,Farmoor,65,notably low
+2026-10-13,Lower Thames Group,50,notably low
+2026-10-13,Abberton,41,notably low
+2026-10-13,Hanningfield,37,exceptionally low
+2026-10-13,Blagdon,49,normal
+2026-10-13,Chew Valley,38,exceptionally low
+2026-10-13,Bough Beech,46,below normal
+2026-10-13,Ardingly,19,exceptionally low
+2026-10-13,Bewl,45,notably low
+2026-10-13,Wimbleball,16,exceptionally low
+2026-10-13,Clatworthy,24,exceptionally low
+2026-10-13,Roadford,37,notably low
+2026-10-13,Colliford,35,exceptionally low
+2026-10-13,Stithians,22,exceptionally low
+2026-10-20,Kielder,80,below normal
+2026-10-20,Teesdale Group,52,notably low
+2026-10-20,Haweswater and Thirlmere,48,notably low
+2026-10-20,Yorkshire Supply Group,44,notably low
+2026-10-20,Pennines Group,57,exceptionally low
+2026-10-20,Derwent Valley,39,notably low
+2026-10-20,Carsington & Ogston,61,notably low
+2026-10-20,Dee System,60,notably low
+2026-10-20,Vyrnwy,72,normal
+2026-10-20,Clywedog,53,notably low
+2026-10-20,Elan Valley Group,50,below normal
+2026-10-20,Blithfield,43,exceptionally low
+2026-10-20,Dove Group,47,exceptionally low
+2026-10-20,Rutland,65,exceptionally low
+2026-10-20,Draycote,70,below normal
+2026-10-20,Grafham,55,exceptionally low
+2026-10-20,Lower Lee Group,69,below normal
+2026-10-20,Farmoor,65,notably low
+2026-10-20,Lower Thames Group,48,notably low
+2026-10-20,Abberton,39,exceptionally low
+2026-10-20,Hanningfield,36,exceptionally low
+2026-10-20,Blagdon,47,normal
+2026-10-20,Chew Valley,37,notably low
+2026-10-20,Bough Beech,45,below normal
+2026-10-20,Ardingly,17,exceptionally low
+2026-10-20,Bewl,43,notably low
+2026-10-20,Wimbleball,13,exceptionally low
+2026-10-20,Clatworthy,22,exceptionally low
+2026-10-20,Roadford,34,exceptionally low
+2026-10-20,Colliford,32,exceptionally low
+2026-10-20,Stithians,20,exceptionally low
+2026-10-27,Kielder,82,below normal
+2026-10-27,Teesdale Group,57,notably low
+2026-10-27,Haweswater and Thirlmere,53,notably low
+2026-10-27,Yorkshire Supply Group,50,below normal
+2026-10-27,Pennines Group,63,exceptionally low
+2026-10-27,Derwent Valley,45,below normal
+2026-10-27,Carsington & Ogston,61,notably low
+2026-10-27,Dee System,64,notably low
+2026-10-27,Vyrnwy,82,normal
+2026-10-27,Clywedog,62,notably low
+2026-10-27,Elan Valley Group,64,below normal
+2026-10-27,Blithfield,47,notably low
+2026-10-27,Dove Group,46,exceptionally low
+2026-10-27,Rutland,65,notably low
+2026-10-27,Draycote,69,below normal
+2026-10-27,Grafham,55,exceptionally low
+2026-10-27,Lower Lee Group,73,normal
+2026-10-27,Farmoor,69,notably low
+2026-10-27,Lower Thames Group,50,notably low
+2026-10-27,Abberton,39,notably low
+2026-10-27,Hanningfield,37,exceptionally low
+2026-10-27,Blagdon,48,normal
+2026-10-27,Chew Valley,39,notably low
+2026-10-27,Bough Beech,44,below normal
+2026-10-27,Ardingly,21,exceptionally low
+2026-10-27,Bewl,42,below normal
+2026-10-27,Wimbleball,14,exceptionally low
+2026-10-27,Clatworthy,23,exceptionally low
+2026-10-27,Roadford,34,exceptionally low
+2026-10-27,Colliford,33,exceptionally low
+2026-10-27,Stithians,22,exceptionally low
+2026-11-03,Kielder,83,below normal
+2026-11-03,Teesdale Group,61,notably low
+2026-11-03,Haweswater and Thirlmere,59,below normal
+2026-11-03,Yorkshire Supply Group,52,below normal
+2026-11-03,Pennines Group,68,notably low
+2026-11-03,Derwent Valley,47,below normal
+2026-11-03,Carsington & Ogston,61,notably low
+2026-11-03,Dee System,66,notably low
+2026-11-03,Vyrnwy,82,normal
+2026-11-03,Clywedog,67,below normal
+2026-11-03,Elan Valley Group,68,below normal
+2026-11-03,Blithfield,49,notably low
+2026-11-03,Dove Group,46,exceptionally low
+2026-11-03,Rutland,65,notably low
+2026-11-03,Draycote,68,below normal
+2026-11-03,Grafham,56,exceptionally low
+2026-11-03,Lower Lee Group,74,normal
+2026-11-03,Farmoor,76,notably low
+2026-11-03,Lower Thames Group,52,below normal
+2026-11-03,Abberton,38,notably low
+2026-11-03,Hanningfield,36,exceptionally low
+2026-11-03,Blagdon,47,normal
+2026-11-03,Chew Valley,39,notably low
+2026-11-03,Bough Beech,42,notably low
+2026-11-03,Ardingly,19,exceptionally low
+2026-11-03,Bewl,41,notably low
+2026-11-03,Wimbleball,17,exceptionally low
+2026-11-03,Clatworthy,25,notably low
+2026-11-03,Roadford,34,exceptionally low
+2026-11-03,Colliford,33,exceptionally low
+2026-11-03,Stithians,22,exceptionally low
+2026-11-10,Kielder,81,below normal
+2026-11-10,Teesdale Group,60,notably low
+2026-11-10,Haweswater and Thirlmere,58,notably low
+2026-11-10,Yorkshire Supply Group,50,notably low
+2026-11-10,Pennines Group,68,notably low
+2026-11-10,Derwent Valley,45,notably low
+2026-11-10,Carsington & Ogston,60,notably low
+2026-11-10,Dee System,66,notably low
+2026-11-10,Vyrnwy,78,normal
+2026-11-10,Clywedog,68,notably low
+2026-11-10,Elan Valley Group,67,below normal
+2026-11-10,Blithfield,49,notably low
+2026-11-10,Dove Group,46,exceptionally low
+2026-11-10,Rutland,63,exceptionally low
+2026-11-10,Draycote,67,below normal
+2026-11-10,Grafham,55,exceptionally low
+2026-11-10,Lower Lee Group,73,normal
+2026-11-10,Farmoor,77,notably low
+2026-11-10,Lower Thames Group,52,notably low
+2026-11-10,Abberton,38,notably low
+2026-11-10,Hanningfield,35,exceptionally low
+2026-11-10,Blagdon,44,below normal
+2026-11-10,Chew Valley,39,notably low
+2026-11-10,Bough Beech,41,notably low
+2026-11-10,Ardingly,19,exceptionally low
+2026-11-10,Bewl,38,notably low
+2026-11-10,Wimbleball,18,exceptionally low
+2026-11-10,Clatworthy,26,notably low
+2026-11-10,Roadford,34,exceptionally low
+2026-11-10,Colliford,33,exceptionally low
+2026-11-10,Stithians,22,exceptionally low
+2026-11-17,Kielder,80,below normal
+2026-11-17,Teesdale Group,59,exceptionally low
+2026-11-17,Haweswater and Thirlmere,55,notably low
+2026-11-17,Yorkshire Supply Group,48,exceptionally low
+2026-11-17,Pennines Group,66,exceptionally low
+2026-11-17,Derwent Valley,43,notably low
+2026-11-17,Carsington & Ogston,59,notably low
+2026-11-17,Dee System,64,notably low
+2026-11-17,Vyrnwy,76,below normal
+2026-11-17,Clywedog,68,notably low
+2026-11-17,Elan Valley Group,65,below normal
+2026-11-17,Blithfield,49,notably low
+2026-11-17,Dove Group,47,exceptionally low
+2026-11-17,Rutland,63,exceptionally low
+2026-11-17,Draycote,67,below normal
+2026-11-17,Grafham,54,exceptionally low
+2026-11-17,Lower Lee Group,74,normal
+2026-11-17,Farmoor,76,notably low
+2026-11-17,Lower Thames Group,53,notably low
+2026-11-17,Abberton,38,notably low
+2026-11-17,Hanningfield,35,exceptionally low
+2026-11-17,Blagdon,42,below normal
+2026-11-17,Chew Valley,38,notably low
+2026-11-17,Bough Beech,39,notably low
+2026-11-17,Ardingly,19,exceptionally low
+2026-11-17,Bewl,37,exceptionally low
+2026-11-17,Wimbleball,20,exceptionally low
+2026-11-17,Clatworthy,27,notably low
+2026-11-17,Roadford,33,exceptionally low
+2026-11-17,Colliford,33,exceptionally low
+2026-11-17,Stithians,22,exceptionally low
+2026-11-24,Kielder,79,below normal
+2026-11-24,Teesdale Group,64,notably low
+2026-11-24,Haweswater and Thirlmere,52,exceptionally low
+2026-11-24,Yorkshire Supply Group,51,notably low
+2026-11-24,Pennines Group,67,notably low
+2026-11-24,Derwent Valley,43,notably low
+2026-11-24,Carsington & Ogston,60,notably low
+2026-11-24,Dee System,65,notably low
+2026-11-24,Vyrnwy,79,below normal
+2026-11-24,Clywedog,75,below normal
+2026-11-24,Elan Valley Group,72,below normal
+2026-11-24,Blithfield,52,notably low
+2026-11-24,Dove Group,48,exceptionally low
+2026-11-24,Rutland,64,notably low
+2026-11-24,Draycote,68,below normal
+2026-11-24,Grafham,55,exceptionally low
+2026-11-24,Lower Lee Group,79,normal
+2026-11-24,Farmoor,75,notably low
+2026-11-24,Lower Thames Group,58,below normal
+2026-11-24,Abberton,39,notably low
+2026-11-24,Hanningfield,36,exceptionally low
+2026-11-24,Blagdon,45,below normal
+2026-11-24,Chew Valley,43,notably low
+2026-11-24,Bough Beech,41,notably low
+2026-11-24,Ardingly,22,exceptionally low
+2026-11-24,Bewl,38,notably low
+2026-11-24,Wimbleball,29,exceptionally low
+2026-11-24,Clatworthy,38,notably low
+2026-11-24,Roadford,38,exceptionally low
+2026-11-24,Colliford,36,exceptionally low
+2026-11-24,Stithians,31,notably low
+2026-12-01,Kielder,80,below normal
+2026-12-01,Teesdale Group,68,notably low
+2026-12-01,Haweswater and Thirlmere,52,exceptionally low
+2026-12-01,Yorkshire Supply Group,52,exceptionally low
+2026-12-01,Pennines Group,69,notably low
+2026-12-01,Derwent Valley,44,notably low
+2026-12-01,Carsington & Ogston,60,notably low
+2026-12-01,Dee System,66,notably low
+2026-12-01,Vyrnwy,83,normal
+2026-12-01,Clywedog,78,below normal
+2026-12-01,Elan Valley Group,74,below normal
+2026-12-01,Blithfield,56,below normal
+2026-12-01,Dove Group,49,exceptionally low
+2026-12-01,Rutland,63,notably low
+2026-12-01,Draycote,68,below normal
+2026-12-01,Grafham,55,exceptionally low
+2026-12-01,Lower Lee Group,80,normal
+2026-12-01,Farmoor,78,notably low
+2026-12-01,Lower Thames Group,62,below normal
+2026-12-01,Abberton,40,notably low
+2026-12-01,Hanningfield,37,exceptionally low
+2026-12-01,Blagdon,45,below normal
+2026-12-01,Chew Valley,45,notably low
+2026-12-01,Bough Beech,40,exceptionally low
+2026-12-01,Ardingly,24,exceptionally low
+2026-12-01,Bewl,37,notably low
+2026-12-01,Wimbleball,35,exceptionally low
+2026-12-01,Clatworthy,42,notably low
+2026-12-01,Roadford,39,exceptionally low
+2026-12-01,Colliford,40,exceptionally low
+2026-12-01,Stithians,43,below normal
+2026-12-08,Kielder,88,normal
+2026-12-08,Teesdale Group,71,notably low
+2026-12-08,Haweswater and Thirlmere,60,exceptionally low
+2026-12-08,Yorkshire Supply Group,55,exceptionally low
+2026-12-08,Pennines Group,72,below normal
+2026-12-08,Derwent Valley,46,exceptionally low
+2026-12-08,Carsington & Ogston,62,notably low
+2026-12-08,Dee System,70,notably low
+2026-12-08,Vyrnwy,89,normal
+2026-12-08,Clywedog,85,normal
+2026-12-08,Elan Valley Group,80,below normal
+2026-12-08,Blithfield,61,below normal
+2026-12-08,Dove Group,51,exceptionally low
+2026-12-08,Rutland,65,notably low
+2026-12-08,Draycote,68,below normal
+2026-12-08,Grafham,56,exceptionally low
+2026-12-08,Lower Lee Group,83,normal
+2026-12-08,Farmoor,84,below normal
+2026-12-08,Lower Thames Group,68,below normal
+2026-12-08,Abberton,43,notably low
+2026-12-08,Hanningfield,39,exceptionally low
+2026-12-08,Blagdon,55,below normal
+2026-12-08,Chew Valley,57,below normal
+2026-12-08,Bough Beech,46,notably low
+2026-12-08,Ardingly,28,exceptionally low
+2026-12-08,Bewl,39,notably low
+2026-12-08,Wimbleball,41,notably low
+2026-12-08,Clatworthy,60,below normal
+2026-12-08,Roadford,42,exceptionally low
+2026-12-08,Colliford,41,exceptionally low
+2026-12-08,Stithians,51,below normal
+2026-12-15,Kielder,87,normal
+2026-12-15,Teesdale Group,77,notably low
+2026-12-15,Haweswater and Thirlmere,61,exceptionally low
+2026-12-15,Yorkshire Supply Group,59,exceptionally low
+2026-12-15,Pennines Group,77,normal
+2026-12-15,Derwent Valley,53,exceptionally low
+2026-12-15,Carsington & Ogston,64,notably low
+2026-12-15,Dee System,71,notably low
+2026-12-15,Vyrnwy,87,normal
+2026-12-15,Clywedog,88,normal
+2026-12-15,Elan Valley Group,82,below normal
+2026-12-15,Blithfield,64,below normal
+2026-12-15,Dove Group,53,exceptionally low
+2026-12-15,Rutland,65,notably low
+2026-12-15,Draycote,68,below normal
+2026-12-15,Grafham,57,exceptionally low
+2026-12-15,Lower Lee Group,83,normal
+2026-12-15,Farmoor,92,normal
+2026-12-15,Lower Thames Group,75,below normal
+2026-12-15,Abberton,44,notably low
+2026-12-15,Hanningfield,40,exceptionally low
+2026-12-15,Blagdon,55,below normal
+2026-12-15,Chew Valley,58,below normal
+2026-12-15,Bough Beech,46,exceptionally low
+2026-12-15,Ardingly,30,exceptionally low
+2026-12-15,Bewl,39,notably low
+2026-12-15,Wimbleball,45,notably low
+2026-12-15,Clatworthy,64,below normal
+2026-12-15,Roadford,42,notably low
+2026-12-15,Colliford,43,exceptionally low
+2026-12-15,Stithians,59,normal
+2026-12-22,Kielder,87,normal
+2026-12-22,Teesdale Group,83,below normal
+2026-12-22,Haweswater and Thirlmere,69,notably low
+2026-12-22,Yorkshire Supply Group,66,notably low
+2026-12-22,Pennines Group,83,normal
+2026-12-22,Derwent Valley,56,exceptionally low
+2026-12-22,Carsington & Ogston,65,notably low
+2026-12-22,Dee System,78,notably low
+2026-12-22,Vyrnwy,93,normal
+2026-12-22,Clywedog,86,normal
+2026-12-22,Elan Valley Group,86,below normal
+2026-12-22,Blithfield,69,below normal
+2026-12-22,Dove Group,56,exceptionally low
+2026-12-22,Rutland,65,notably low
+2026-12-22,Draycote,68,below normal
+2026-12-22,Grafham,56,exceptionally low
+2026-12-22,Lower Lee Group,83,normal
+2026-12-22,Farmoor,98,notably high
+2026-12-22,Lower Thames Group,80,below normal
+2026-12-22,Abberton,46,notably low
+2026-12-22,Hanningfield,43,exceptionally low
+2026-12-22,Blagdon,60,below normal
+2026-12-22,Chew Valley,63,below normal
+2026-12-22,Bough Beech,46,exceptionally low
+2026-12-22,Ardingly,37,exceptionally low
+2026-12-22,Bewl,42,notably low
+2026-12-22,Wimbleball,48,notably low
+2026-12-22,Clatworthy,64,below normal
+2026-12-22,Roadford,45,notably low
+2026-12-22,Colliford,46,notably low
+2026-12-22,Stithians,66,normal
