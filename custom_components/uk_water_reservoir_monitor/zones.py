@@ -15,7 +15,7 @@ def _inside(rings: list, lat: float, lon: float) -> bool:
     return inside
 
 
-def suggest(lat: float, lon: float) -> list[str]:
-    """Reservoirs that a water company plan links to this area, or none."""
+def suggest(lat: float, lon: float) -> list[str] | None:
+    """Reservoirs a water company links to this area. Empty: checked, none on the map. None: not known."""
     zones = json.loads(Path(__file__).with_name("zones.json").read_text(encoding="utf-8"))
-    return next((z["reservoirs"] for z in zones.values() if _inside(z["rings"], lat, lon)), [])
+    return next((z["reservoirs"] for z in zones.values() if _inside(z["rings"], lat, lon)), None)

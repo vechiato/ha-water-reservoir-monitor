@@ -1,31 +1,100 @@
 zone,reservoirs,evidence,source
-TWSLND,Lower Thames Group|Lower Lee Group,stated,"Thames Water WRMP24 App A p4: about 80% from the Thames and Lee, directly or via storage reservoirs"
-TWSSWX,Farmoor,stated,"Thames Water WRMP24 App A p4: about 60% groundwater, supported by rivers and Farmoor"
-UUXSTG,Haweswater and Thirlmere|Dee System|Pennines Group|Vyrnwy,stated,"United Utilities draft Drought Plan 2027 p5; Vyrnwy from the EA water situation report January 2026"
-SVTSGD,Elan Valley Group|Derwent Valley|Carsington & Ogston|Draycote,stated,"Severn Trent final WRMP24 App A p21. Dove Group left out for now: p19 supports it, but only by elimination"
-SVTFAS,Elan Valley Group,stated,"Severn Trent final WRMP24 App A p21"
-SVTNTT,,none,"Severn Trent draft WRMP24 App A p32: mainly groundwater, with imports from the Strategic Grid"
-SVTNST,,none,"Severn Trent draft WRMP24 App A p13: Tittesworth, which is not on the map"
-YWSGRD,Yorkshire Supply Group,stated,"Yorkshire Water WRMP24 p97: around 45% from reservoirs in the region; EA names Yorkshire Water as operator"
-YWSEST,,none,"Yorkshire Water WRMP24 p55: river and moorland springs"
-NWLKLD,Kielder|Teesdale Group,stated,"Northumbrian Water WRMP24 p34"
-BWXBRS,Chew Valley|Blagdon,stated,"Bristol Water WRMP24 p4 and p75: one zone; nearly half comes from the Sharpness canal"
-SWWCLF,Colliford|Stithians,inferred,"South West Water draft WRMP24 ch 2 p5. Stithians inferred: zone covers most of Cornwall and the EA names South West Water as operator"
-SWWRDF,Roadford,stated,"South West Water draft WRMP24 ch 2 p6"
-SWWWMB,Wimbleball,stated,"South West Water draft WRMP24 ch 2 p4"
+AFWBR8,,none,"Affinity Water WRMP19 p45: groundwater, and Ardleigh, which is not on the map"
+AFWCN2,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AFWLE3,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AFWMS1,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AFWPN4,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AFWST5,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AFWWY6,,none,"Affinity Water WRMP19 p27: Central region is about 60% groundwater, the rest River Thames and imports"
+AWSEXC,,none,Anglian Water revised draft Drought Plan 2022 App 1 p28: groundwater only
+AWSEXS,,none,"Anglian Water revised draft Drought Plan 2022 App 1 p31: groundwater, and Ardleigh, which is not on the map"
+AWSFND,,none,"Anglian Water revised draft Drought Plan 2022 App 1 p18 and p19: groundwater and rivers, with some Rutland Water in the west"
+AWSHPL,,none,Anglian Water revised draft Drought Plan 2022 App 1 p37: groundwater only
+AWSLNB,,none,Anglian Water draft Drought Plan 2027 App 1 p9: groundwater only
+AWSLNC,,none,"Anglian Water draft Drought Plan 2027 App 1 p8: 61% groundwater, with River Trent and an import from Rutland Water"
+AWSLNE,,none,"Anglian Water revised draft Drought Plan 2022 App 1 p8: groundwater, and Covenham, which is not on the map"
+AWSLNN,,none,Anglian Water revised draft Drought Plan 2022 App 1 p10: groundwater only
+AWSNAY,,none,Anglian Water revised draft Drought Plan 2022 App 1 p21: groundwater only
+AWSNBR,,none,Anglian Water revised draft Drought Plan 2022 App 1 p23: groundwater only
+AWSNED,,none,Anglian Water revised draft Drought Plan 2022 App 1 p23: groundwater only
+AWSNEH,,none,Anglian Water revised draft Drought Plan 2022 App 1 p27: groundwater only
+AWSNHA,,none,Anglian Water revised draft Drought Plan 2022 App 1 p20: groundwater only
+AWSNHL,,none,Anglian Water revised draft Drought Plan 2022 App 1 p27: groundwater only
+AWSNNC,,none,Anglian Water revised draft Drought Plan 2022 App 1 p21: groundwater only
+AWSNTB,,none,Anglian Water revised draft Drought Plan 2022 App 1 p25: groundwater and River Wensum
+AWSNWY,,none,Anglian Water revised draft Drought Plan 2022 App 1 p23: groundwater only
+AWSRTC,Rutland|Grafham,stated,Anglian Water revised draft Drought Plan 2022 App 1 p12: relies on Ruthamford North and South
+AWSRTN,Rutland,stated,Anglian Water revised draft Drought Plan 2022 App 1 p13
+AWSRTS,Grafham,stated,Anglian Water revised draft Drought Plan 2022 App 1 p15
+AWSRTW,Rutland,stated,Anglian Water WRMP24 Ruthamford West summary p5: supplied by transfers from Ruthamford North
+AWSSUE,,none,"Anglian Water revised draft Drought Plan 2022 App 1 p29: groundwater, and Alton, which is not on the map"
+AWSSUI,,none,Anglian Water revised draft Drought Plan 2022 App 1 p33: groundwater only
+AWSSUS,,none,Anglian Water revised draft Drought Plan 2022 App 1 p33: groundwater only
+AWSSUT,,none,Anglian Water revised draft Drought Plan 2022 App 1 p36: groundwater only
+AWSSWC,,none,Anglian Water revised draft Drought Plan 2022 App 1 p33: groundwater only
+BWXBRS,Chew Valley|Blagdon,stated,Bristol Water WRMP24 p4 and p75: one zone; nearly half comes from the Sharpness canal
+CAMCAM,,none,Cambridge Water website: chalk groundwater from 24 boreholes
+ESWBLY,,none,Essex and Suffolk Water WRMP24 p46: groundwater only
+ESWESX,Hanningfield|Abberton,stated,Essex and Suffolk Water WRMP24 p47
+ESWNCT,,none,"Essex and Suffolk Water WRMP24 p47: rivers, broads and small lakes"
+HDDLAL,,none,Hafren Dyfrdwy draft WRMP24 App A p3: groundwater only
+HDDWRX,Dee System,stated,"Hafren Dyfrdwy draft WRMP24 App A p8: River Dee, with cutbacks set by storage in the Dee system"
+NWLBWF,,none,Northumbrian Water WRMP24 p40: groundwater only
+NWLKLD,Kielder|Teesdale Group,stated,Northumbrian Water WRMP24 p34
+PWSPRT,,none,"Portsmouth Water revised draft WRMP24 p28: boreholes, springs and River Itchen"
+SESSES,Bough Beech,stated,"SES Water website: groundwater, and the rest from Bough Beech. The company has one zone"
+SEWAF8,,none,South East Water final WRMP24 zone integrity report p27: groundwater only
+SEWBK4,,none,South East Water final WRMP24 zone integrity report p17: River Thames and groundwater
+SEWCB7,Bewl,stated,South East Water final WRMP24 zone integrity report p24
+SEWEB3,Bewl,stated,"South East Water final WRMP24 zone integrity report p14: transfer from Bewl. Its main reservoir, Arlington, is not on the map"
+SEWFN5,,none,South East Water final WRMP24 zone integrity report p19: groundwater only
+SEWHH2,Ardingly,stated,South East Water final WRMP24 zone integrity report p11
+SEWMT6,,none,"South East Water final WRMP24 zone integrity report p21: own sources are all groundwater, with a bulk supply that can include Bewl water"
+SEWTW1,,none,South East Water final WRMP24 zone integrity report p9: groundwater only
+SSWSSW,Blithfield,stated,South Staffs Water WRMP24 App R p5
+SVTBCS,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTCHS,Dee System,stated,"Severn Trent final WRMP24 App A p10 and p34: River Dee, with cutbacks set by storage in the Dee system"
+SVTFAS,Elan Valley Group,stated,Severn Trent final WRMP24 App A p21
+SVTKSL,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTMDY,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTNST,,none,"Severn Trent final WRMP24 App A p21: Tittesworth, which is not on the map"
+SVTNTT,,none,"Severn Trent final WRMP24 App A p21 and draft p32: mainly groundwater, with imports from the Strategic Grid"
+SVTNWK,,none,Severn Trent final WRMP24 App A p64: groundwater
+SVTRTL,Rutland,stated,Severn Trent final WRMP24 App A p80: supplied from Anglian Water's Wing works. Anglian Water draft Drought Plan 2027 App 1 p13: Wing treats the rivers that fill Rutland Water
+SVTRYN,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTSGD,Elan Valley Group|Derwent Valley|Carsington & Ogston|Draycote|Dove Group,stated,"Severn Trent final WRMP24 App A p21. Dove Group p19: only this zone and North Staffs have strategic reservoirs, and North Staffs has Tittesworth"
+SVTSHN,,none,Severn Trent final WRMP24 App A p64: River Severn and groundwater
+SVTSTF,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTWAW,,none,Severn Trent final WRMP24 App A p6: groundwater only
+SVTWVH,,none,Severn Trent final WRMP24 App A p64: River Severn and groundwater
+SWSHAD,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSHKC,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSHRU,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSHSE,,none,Southern Water WRMP24 p29: groundwater and other sources; its four reservoirs are in Kent and Sussex
+SWSHSW,,none,Southern Water WRMP24 p29: groundwater and other sources; its four reservoirs are in Kent and Sussex
+SWSHWN,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSIOW,,none,Southern Water WRMP24 p29: groundwater and other sources; its four reservoirs are in Kent and Sussex
+SWSKME,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSKMW,Bewl,stated,Southern Water WRMP24 p96 and p184
+SWSKTH,,none,Southern Water WRMP24 p29: mostly groundwater
+SWSSBR,,none,Southern Water WRMP24 p29: almost exclusively groundwater
+SWSSHT,Bewl,stated,Southern Water WRMP24 p184: existing transfer from Bewl
+SWSSNT,,none,"Southern Water WRMP24 p29: mostly rivers, and Weir Wood, which is not on the map"
+SWSSWR,,none,Southern Water WRMP24 p29: mostly groundwater
 SWWBNM,,none,"South West Water draft WRMP24 ch 2 p8: no strategic reservoir, rivers only"
-SWWIOS,,none,"South West Water draft WRMP24 ch 2 p8: groundwater and desalination"
-AWSRTN,Rutland,stated,"Anglian Water revised draft Drought Plan 2022 App 1 p13"
-AWSRTS,Grafham,stated,"Anglian Water revised draft Drought Plan 2022 App 1 p15"
-AWSRTC,Rutland|Grafham,stated,"Anglian Water revised draft Drought Plan 2022 App 1 p12: relies on Ruthamford North and South"
-AWSNTB,,none,"Anglian Water revised draft Drought Plan 2022 App 1 p25: groundwater and River Wensum"
-CAMCAM,,none,"Cambridge Water website: chalk groundwater from 24 boreholes"
-ESWESX,Hanningfield|Abberton,stated,"Essex and Suffolk Water WRMP24 p47"
-SSWSSW,Blithfield,stated,"South Staffs Water WRMP24 App R p5"
-SWSSHT,Bewl,stated,"Southern Water WRMP24 p184: existing transfer from Bewl"
-SWSKMW,Bewl,stated,"Southern Water WRMP24 p96 and p184"
-SEWHH2,Ardingly,inferred,"GOV.UK drought permit 2026: near Haywards Heath, serves 280000 customers. Zone not named"
-SESSES,Bough Beech,inferred,"EA names the company as operator, and it has one zone. Its plan was not readable"
-WXWWSX,Clatworthy|Wimbleball,inferred,"One zone; EA names Wessex Water as Clatworthy operator; South West Water ch 2 p4 for Wimbleball. Mostly groundwater. Its plan was not readable"
-SWSSBR,,none,"Southern Water WRMP24 p29: almost exclusively groundwater"
-SWSHSE,,none,"Southern Water WRMP24 p29: groundwater and other sources; its four reservoirs are in Kent and Sussex"
+SWWCLF,Colliford|Stithians,stated,"South West Water final Drought Plan 2022 p9 to p10: each zone is centred on its strategic reservoir. Stithians: Drought Plan March 2026 App 4 p6, listed under the Colliford zone"
+SWWIOS,,none,South West Water draft WRMP24 ch 2 p8: groundwater and desalination
+SWWRDF,Roadford,stated,South West Water final Drought Plan 2022 p9 to p10: each zone is centred on its strategic reservoir
+SWWWMB,Wimbleball,stated,South West Water final Drought Plan 2022 p9 to p10: each zone is centred on its strategic reservoir
+TWSGLF,,none,Thames Water WRMP24 App A p7: groundwater and rivers
+TWSHNY,,none,Thames Water WRMP24 App A p8: groundwater only
+TWSKNV,,none,Thames Water WRMP24 App A p6: groundwater and River Kennet
+TWSLND,Lower Thames Group|Lower Lee Group,stated,"Thames Water WRMP24 App A p4: about 80% from the Thames and Lee, directly or via storage reservoirs"
+TWSSWA,,none,Thames Water WRMP24 App A p5: groundwater only
+TWSSWX,Farmoor,stated,"Thames Water WRMP24 App A p4: about 60% groundwater, supported by rivers and Farmoor"
+UUXCRL,,none,"United Utilities final WRMP24 supply forecast p10: River Eden, and Castle Carrock, which is not on the map"
+UUXNED,,none,United Utilities final WRMP24 supply forecast p10: mostly boreholes
+UUXSTG,Haweswater and Thirlmere|Dee System|Pennines Group|Vyrnwy,stated,United Utilities final WRMP24 supply forecast p10 and p88
+WXWWSX,Clatworthy|Wimbleball,inferred,"Held back: one zone, but the reservoirs serve Somerset while Dorset and Wiltshire use groundwater (Wessex Water website). A suggestion would be wrong in Bath or Salisbury"
+YWSEST,,none,Yorkshire Water WRMP24 p55: river and moorland springs
+YWSGRD,Yorkshire Supply Group,stated,Yorkshire Water WRMP24 p97: around 45% from reservoirs in the region; EA names Yorkshire Water as operator

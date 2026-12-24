@@ -17,7 +17,11 @@ import shapely
 TOLERANCE = 250  # metres; under 1% of land points move to another zone
 
 with open("docs/zone_reservoirs.csv", encoding="utf-8") as f:
-    wanted = {r["zone"]: r["reservoirs"].split("|") for r in csv.DictReader(f) if r["evidence"] == "stated"}
+    wanted = {
+        r["zone"]: [name for name in r["reservoirs"].split("|") if name]
+        for r in csv.DictReader(f)
+        if r["evidence"] in ("stated", "none")
+    }
 with zipfile.ZipFile(sys.argv[1]) as z:
     features = json.loads(z.read(next(n for n in z.namelist() if n.endswith("json"))))["features"]
 

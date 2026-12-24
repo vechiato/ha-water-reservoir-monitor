@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 The first release is England only. Scotland follows if Scottish Water allows it. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: v0.1.1, 24 December 2026. England is complete. Scotland is on hold.
+Status: v0.1.2, 24 December 2026. England is complete. Scotland is on hold.
 
 ## Countries
 
@@ -128,8 +128,9 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 Since v0.1.1, setup pre-selects reservoirs from the home location already stored in Home Assistant. The lookup is local, so the location never leaves the house.
 
 - Boundaries: Environment Agency "Water Resource Zones", simplified. Licence checked 24 December 2026: Open Government Licence, no usage restrictions, credit required. The guide says it is not meant for property-level lookups, so a suggestion is for an area, never an address. `lab/build_zones.py` simplifies them to 250 m, which moves under 1% of land points to another zone.
-- Table: `docs/zone_reservoirs.csv`, with a source for each row. Only `stated` rows ship; `inferred` rows need a direct source first. Zones not listed have not been researched and get no suggestion.
-- Worded as "Suggested for your area", never "your reservoir": supplies are blended, and some areas use mostly groundwater. No match means no suggestion.
+- Table: `docs/zone_reservoirs.csv`, with a source for each row. `stated` rows ship as suggestions. `none` rows ship so that setup can say there is no reservoir on the map for the area. `inferred` rows are held back. Zones not listed are mostly in Wales or not for drinking water.
+- Rule: suggest a reservoir when the company names it as one of the zone's sources, not when it only tops up a supply that is mainly groundwater.
+- Worded as "Suggested for your area", never "your reservoir": supplies are blended, and some areas use mostly groundwater. No match means no suggestion, and setup says why.
 
 ## Not in version 1
 

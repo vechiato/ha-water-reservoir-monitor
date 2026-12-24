@@ -3,12 +3,12 @@
     "step": {
       "user": {
         "title": "UK Water Reservoir Monitor",
-        "description": "Reservoir levels in England, from the Environment Agency's weekly report. No API key needed.",
+        "description": "Reservoir levels in England, from the Environment Agency's weekly report. No API key needed.\n\n{area}",
         "data": {
           "reservoirs": "Reservoirs"
         },
         "data_description": {
-          "reservoirs": "Any already selected are suggested for your area, from your home location. They may not be the ones that supply you. Each reservoir gets its own sensor, and you can change this later."
+          "reservoirs": "Each reservoir gets its own sensor, and you can change this later."
         }
       }
     },

@@ -43,7 +43,7 @@ There is no "days of supply left" sensor. Water is not pooled nationally, so a n
 
 The integration can't tell you for certain, but setup suggests reservoirs for your area. It looks up your Home Assistant home location in the Environment Agency's water resource zones, then pre-selects the reservoirs that the water company's own plan links to that zone. The lookup runs on your Home Assistant, so your location is not sent anywhere.
 
-Treat it as a starting point. Most homes get a blend from several sources, and a large zone can list reservoirs far from you. There is no suggestion if your area uses mostly groundwater, or if its link to a reservoir has not been confirmed yet. The links and their sources are in [`docs/zone_reservoirs.csv`](https://github.com/vechiato/ha-water-reservoir-monitor/blob/main/docs/zone_reservoirs.csv).
+Treat it as a starting point. Most homes get a blend from several sources, and a large zone can list reservoirs far from you. If there is no suggestion, setup says why: your area mostly uses groundwater, rivers or a reservoir that the report does not cover, or it has not been confirmed yet. Wessex Water's area has none, because its reservoirs serve only part of it. The links and their sources are in [`docs/zone_reservoirs.csv`](https://github.com/vechiato/ha-water-reservoir-monitor/blob/main/docs/zone_reservoirs.csv).
 
 ### How the values are read
 

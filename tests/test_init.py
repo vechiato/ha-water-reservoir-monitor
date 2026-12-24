@@ -62,17 +62,22 @@ async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
 
 
 @pytest.mark.parametrize(
-    ("home", "reservoirs"),
-    [((51.5074, -0.1278), LONDON), ((52.2053, 0.1218), []), ((52.3731, 4.8903), [])],
+    ("home", "reservoirs", "text"),
+    [
+        ((51.5074, -0.1278), LONDON, "suggested for your area"),
+        ((52.2053, 0.1218), [], "mostly uses groundwater"),
+        ((52.3731, 4.8903), [], "not confirmed"),
+    ],
     ids=["London", "Cambridge", "Amsterdam"],
 )
 async def test_user_flow(
-    hass: HomeAssistant, gov_uk: Callable, home: tuple[float, float], reservoirs: list[str]
+    hass: HomeAssistant, gov_uk: Callable, home: tuple[float, float], reservoirs: list[str], text: str
 ) -> None:
     gov_uk()
     hass.config.latitude, hass.config.longitude = home
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] is FlowResultType.FORM
+    assert text in result["description_placeholders"]["area"]
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["options"] == {"reservoirs": reservoirs}
