@@ -1,0 +1,7 @@
+{
+  "name": "UK Water Reservoir Monitor",
+  "homeassistant": "2025.11.0",
+  "country": "GB",
+  "zip_release": true,
+  "filename": "uk_water_reservoir_monitor.zip"
+}

@@ -2,9 +2,9 @@
 
 UK reservoir levels in Home Assistant, kept separate by country and built like `ha-gas-storage-monitor`. No API key.
 
-Build order: England first, then Scotland before the first public release. Wales and Northern Ireland follow only if a dependable source turns up.
+The first release is England only. Scotland follows if Scottish Water allows it. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: 24 December 2026. England sensors, history and dashboard work. Scotland is next.
+Status: 24 December 2026. England is complete. Scotland is on hold.
 
 ## Countries
 
