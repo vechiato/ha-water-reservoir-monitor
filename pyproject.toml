@@ -1,0 +1,78 @@
+# Dev tooling only. The integration itself ships via HACS and has no Python requirements.
+[project]
+name = "ha-water-reservoir-monitor"
+version = "0.0.0"  # not released from here: manifest.json holds the real version
+requires-python = ">=3.14.2"  # what the pinned homeassistant needs
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest-homeassistant-custom-component==0.13.375",  # pins homeassistant==2026.10.4, the version tested against
+    "home-assistant-frontend",  # the frontend + lovelace manifest dependencies need it at setup
+    "pytest-cov",
+    "mypy",
+]
+
+[tool.uv]
+# HA 2026.10.4 pins pillow==12.3.0, which has security advisories fixed in 13.0.0. Test env only.
+# Remove when the pinned homeassistant requires pillow 13 (HA 2026.11+).
+override-dependencies = ["pillow>=13.0.0"]
+
+[tool.ruff]
+target-version = "py313"  # oldest Python our code runs on: the hacs.json minimum HA
+line-length = 120
+extend-exclude = ["lab/config"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",  # pycodestyle, pyflakes
+    "I",            # import sorting
+    "UP",           # pyupgrade
+    "B",            # bugbear
+    "SIM",          # simplify
+    "ASYNC",        # blocking calls in the event loop
+    "DTZ",          # naive datetimes
+    "S",            # bandit
+    "RUF",
+    "PL",           # pylint
+    "PT",           # pytest style
+    "BLE",          # blind except
+    "C4",           # comprehensions
+    "LOG", "G",     # logging
+    "T20",          # print
+]
+ignore = [
+    "PLR2004",  # magic values: thresholds are commented where they appear
+    "PLR0913",  # HA signatures decide argument counts
+    "E731",     # lambda assignment
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR2004"]
+"lab/*" = ["T20", "INP001"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+combine-as-imports = true
+
+[tool.mypy]
+python_version = "3.13"  # same: checks against the minimum HA's Python, not the test one
+files = ["custom_components"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["custom_components"]
+
+[tool.codespell]
+skip = "*.png,.git,.venv,lab/config,uv.lock,tests/fixtures"
+ignore-words-list = "hass"

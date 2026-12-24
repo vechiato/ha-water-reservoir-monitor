@@ -1,16 +1,10 @@
-"""Reference reader for the Environment Agency weekly reservoir map. No Home Assistant imports.
-
-Proven on the 22 picture maps in tests/fixtures/maps. Known gap: three-digit values (100%).
-
-    python reference/map_reader.py tests/fixtures/maps/Weekly_Reservoir_15_Dec.svg
-"""
+"""Environment Agency weekly reservoir map: image to values. No Home Assistant imports."""
 
 import base64
 import io
 import json
 from pathlib import Path
 import re
-import sys
 
 import numpy as np
 from PIL import Image
@@ -60,6 +54,7 @@ CENTRES = {
     "Stithians": (393, 1771),
 }
 HALF_W, HALF_H = 21, 15  # crop around a centre: covers two digits, stays inside the circle
+WIDE_W, RADIUS = 27, 26  # "100" is wider than that crop: read up to just inside the circle's black rim
 MAX_DISTANCE = 0.12  # mean pixel difference to the nearest sample
 MIN_MARGIN = 0.02  # gap to the nearest sample of any other digit
 
@@ -68,8 +63,8 @@ class LayoutError(ValueError):
     """The map is not in the known layout. Discard the whole week."""
 
 
-def load_samples(path=Path(__file__).with_name("digits.json")):
-    data = json.loads(path.read_text())
+def load_samples():
+    data = json.loads(Path(__file__).with_name("digits.json").read_text())
     return [(d, _norm(np.array([[c == "#" for c in row] for row in rows]))) for d, rows in data]
 
 
@@ -89,12 +84,20 @@ def decode(svg):
     return np.asarray(img.convert("RGB")).astype(int)
 
 
-def _glyphs(crop, background):
-    # Text is black or white. White text never sits on a crop with more pure black than pure white.
+def _crop(img, x, y, half_w):
+    return img[y - HALF_H : y + HALF_H + 1, x - half_w : x + half_w + 1]
+
+
+def _ink(crop, background):
+    # Text is black or white. White text never sits on a crop with more pure black than pure white,
+    # except on the black "exceptionally high" circle.
     white = (crop.min(2) > 250).sum()
     black = (crop.max(2) < 5).sum()
-    ink = np.array([255] * 3 if white > black else [0] * 3)
-    mask = np.abs(crop - ink).sum(2) < np.abs(crop - background).sum(2)
+    return np.array([255] * 3 if white > black or not background.any() else [0] * 3)
+
+
+def _glyphs(crop, background, ink, inside=True):
+    mask = (np.abs(crop - ink).sum(2) < np.abs(crop - background).sum(2)) & inside
     out, start = [], None
     for i, on in enumerate([*mask.any(0), False]):
         if on and start is None:
@@ -110,11 +113,23 @@ def _glyphs(crop, background):
 
 def _digit(glyph, samples):
     v = _norm(glyph)
-    best = {}
+    best: dict[str, float] = {}
     for d, s in samples:
         best[d] = min(best.get(d, 9.0), float(np.abs(s - v).mean()))
     (d, dist), (_, other) = sorted(best.items(), key=lambda kv: kv[1])[:2]
     return d if dist <= MAX_DISTANCE and other - dist >= MIN_MARGIN else None
+
+
+def _percent(img, x, y, background, samples):
+    crop = _crop(img, x, y, HALF_W)
+    ink = _ink(crop, background)
+    digits = [_digit(g, samples) for g in _glyphs(crop, background, ink)]
+    # A leading 0 is never drawn: it would be a clipped "100".
+    if len(digits) == 2 and None not in digits and digits[0] != "0":
+        return int("".join(digits))
+    dy, dx = np.mgrid[-HALF_H : HALF_H + 1, -WIDE_W : WIDE_W + 1]
+    wide = _glyphs(_crop(img, x, y, WIDE_W), background, ink, dx**2 + dy**2 <= RADIUS**2)
+    return 100 if [_digit(g, samples) for g in wide] == ["1", "0", "0"] else None
 
 
 def read_map(svg, samples):
@@ -122,18 +137,10 @@ def read_map(svg, samples):
     img = decode(svg)
     result = {}
     for name, (x, y) in CENTRES.items():
-        crop = img[y - HALF_H : y + HALF_H + 1, x - HALF_W : x + HALF_W + 1]
-        colours, counts = np.unique(crop.reshape(-1, 3), axis=0, return_counts=True)
+        colours, counts = np.unique(_crop(img, x, y, HALF_W).reshape(-1, 3), axis=0, return_counts=True)
         background = colours[counts.argmax()]
-        band = BANDS.get(tuple(int(c) for c in background))
+        band = BANDS.get(tuple(background.tolist()))
         if band is None:
             raise LayoutError(f"{name}: no known band colour at {x},{y}")
-        digits = [_digit(g, samples) for g in _glyphs(crop, background)]
-        ok = len(digits) == 2 and None not in digits
-        result[name] = (int("".join(digits)) if ok else None, band)
+        result[name] = (_percent(img, x, y, background, samples), band)
     return result
-
-
-if __name__ == "__main__":
-    for key, value in read_map(Path(sys.argv[1]).read_text(), load_samples()).items():
-        print(f"{key:26}{value[0]}%  {value[1]}")

@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 Build order: England first, then Scotland before the first public release. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: draft, 24 December 2026. No integration code yet.
+Status: 24 December 2026. England parsers written, no Home Assistant code yet.
 
 ## Countries
 
@@ -39,7 +39,8 @@ Tested on every weekly map from 21 July to 22 December 2026 (23 weeks).
 - 22 maps are PNGs with an identical layout: 31 circles, positions within 1 pixel.
 - 21 July is a vector file with real text.
 - 1,364 of 1,364 digits read correctly when each week was tested using samples from the other weeks only.
-- Counts agree with all 12 weekly reports checked, after allowing for rounding (49.6 is drawn as 50).
+- Counts agree with every report that states them (17 weeks under 50%, 22 weeks exceptionally low), after allowing for rounding (49.6 is drawn as 50).
+- 100%: tested on the February 2026 monthly map, which has 14. It is the same drawing as a smaller JPEG. Scaled up, 9 read as 100, 5 stay unread and none read wrong. No weekly map has shown 100 yet.
 
 ## Sensors
 
@@ -70,8 +71,8 @@ Both can be changed later under Configure.
 
 ## Update cycle (England)
 
-1. Every 12 hours, get the report index from the GOV.UK content API.
-2. If there is a new report, get its JSON. Take the week ending date from the map caption, not the file name, because file names vary.
+1. Every 12 hours, get the "Water situation reports for England" collection from the GOV.UK content API, pick the newest "Dry weather and drought in England" series, and get its report index.
+2. If there is a new report, get its JSON. Take the week ending date from the map caption, not the file name, because file names vary. If the caption is missing or has no date (1 and 8 December 2026), use "week ending" in the text, but only if the text names a single week. Otherwise discard the week.
 3. Download the SVG whose file name contains "reservoir", decode the PNG and read it off the event loop.
 4. Run the checks below, then publish.
 
@@ -85,7 +86,9 @@ Both can be changed later under Configure.
 
 **Single reservoir.** If a digit is not a close match, or not clearly closer than the next candidate, or the value is not 0 to 100, only that reservoir keeps its last value and date. The two count sensors then keep theirs too, and the count check is skipped for that week.
 
-England figures are handled separately: if the text does not state them, they keep their last value and date. They are never calculated from the map, because the map has no capacities.
+"100" is accepted only as exactly 1, 0, 0, read from a wider area inside the circle. A leading zero is refused, so a clipped 100 is never published as 0.
+
+England figures are handled separately: if the text does not state them, or states two different values, they keep their last value and date. They are never calculated from the map, because the map has no capacities.
 
 If no new week arrives for 21 days, raise a Home Assistant repair notice.
 
@@ -104,7 +107,7 @@ Built-in cards only, one section per chosen country. England: gauge, tiles and b
 - `digits.json`: digit samples.
 - The rest follows the gas integration.
 
-Uses Pillow and numpy. Confirm both are present in the HA container before relying on them.
+Uses Pillow and numpy. Both are in the HA container (2026.12.3: Pillow 13.0.0, numpy 2.3.2). numpy is not a core requirement, so other install types may lack it.
 
 Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadable digit and a missing England total.
 
@@ -112,11 +115,19 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 
 | Risk | Handling |
 |---|---|
-| The report address contains "2026", so it will probably change in January | Look up the new year's address, with the GOV.UK search as fallback. Check when the first 2027 report appears |
-| Reports may end when the drought does | Repair notice. The monthly EA report is a possible later source |
-| No map so far shows 100%, and Farmoor is at 98% | The reference reader returns no value for three digits. Add support, using a real example from an older EA map if one can be found. Until then that reservoir keeps its last value |
+| The report address contains "2026", so it will probably change in January. The previous one was "july-2025-to-march-2026", so it cannot be guessed | The series is found through the GOV.UK collection, which lists both. Check when the first 2027 report appears |
+| Reports may end when the drought does. In winter 2025 to 2026 they came up to five weeks apart, so 21 days would raise false repair notices | Settle the repair delay in milestone 2. The monthly EA report is a possible later source |
+| No weekly map so far shows 100%, or a single digit | 100 is supported but proven only on the monthly map. A single digit stays unread and keeps the last value |
 | Scottish Water changes its page, or its reuse terms do not allow this | Scotland keeps its last good week. Check the terms before release |
 | The EA redraws the map or publishes a vector file again | Checks fail, last good week is kept |
+
+## Later: suggested reservoirs
+
+After the first release, pre-select reservoirs at setup from the home location already stored in Home Assistant. The lookup is local, so the location never leaves the house.
+
+- Boundaries: Environment Agency "Water Resource Zones", simplified. Confirm the licence allows shipping them first, and stop if it does not.
+- Zone to reservoir table: built from water company plans. A zone with no clear link stays blank.
+- Worded as "Suggested for your area", never "your reservoir": supplies are blended, and some areas use mostly groundwater. No match means no suggestion.
 
 ## Not in version 1
 
