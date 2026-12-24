@@ -13,7 +13,7 @@ One integration, one device per country. Each country has its own source, update
 | Country | Source | Detail | Status |
 |---|---|---|---|
 | England | Environment Agency weekly report | National figure plus 31 reservoirs and groups | Tested on 23 weeks |
-| Scotland | Scottish Water weekly page | National figure plus North, South, East and West. No single reservoirs | Page seen, parser not tested |
+| Scotland | Scottish Water weekly page | National figure plus North, South, East and West. No single reservoirs | Blocked: the site refuses automated requests, and the reuse terms are not confirmed |
 | Wales | None found | | Not planned yet |
 | Northern Ireland | None found | | Not planned yet |
 
@@ -120,7 +120,7 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 | The report address contains "2026", so it will probably change in January. The previous one was "july-2025-to-march-2026", so it cannot be guessed | The series is found through the GOV.UK collection, which lists both. Check when the first 2027 report appears |
 | Reports may end when the drought does. In winter 2025 to 2026 they came up to five weeks apart | The repair notice waits 42 days. The monthly EA report is a possible later source |
 | No weekly map so far shows 100%, or a single digit | 100 is supported but proven only on the monthly map. A single digit stays unread and keeps the last value |
-| Scottish Water changes its page, or its reuse terms do not allow this | Scotland keeps its last good week. Check the terms before release |
+| Scottish Water refuses automated requests (checked 24 December 2026: 403 to Home Assistant's own client, for the page, `robots.txt` and documents). Its publication guide seems to allow accurate, credited copying, but this was only seen in a search result. No open dataset of the levels was found | Do not build it, and do not disguise the client. Ask Scottish Water for permission and a feed. Once it works, a page change keeps the last good week |
 | The EA redraws the map or publishes a vector file again | Checks fail, last good week is kept |
 
 ## Later: suggested reservoirs
