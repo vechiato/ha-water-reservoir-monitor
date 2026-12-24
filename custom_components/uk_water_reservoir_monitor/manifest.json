@@ -1,0 +1,13 @@
+{
+  "domain": "uk_water_reservoir_monitor",
+  "name": "UK Water Reservoir Monitor",
+  "codeowners": ["@vechiato"],
+  "config_flow": true,
+  "documentation": "https://github.com/vechiato/ha-water-reservoir-monitor",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/vechiato/ha-water-reservoir-monitor/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

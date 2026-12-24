@@ -8,7 +8,9 @@ from pathlib import Path
 import pytest
 
 from custom_components.uk_water_reservoir_monitor.england import (
+    EMPTY,
     counts_agree,
+    merge,
     newest_report,
     newest_series,
     parse_report,
@@ -124,3 +126,35 @@ def test_above_average() -> None:
 def test_count_in_words_after_a_fraction() -> None:
     r = _storage("Three-quarters of reservoirs are low, and twenty-one reservoirs are less than half full.")
     assert r["under_50"] == 21
+
+
+def test_merge_every_week() -> None:
+    """Week by week through all reports, as a running install would see them."""
+    data = EMPTY
+    for week, reservoirs in HISTORY.items():
+        if week != "2026-07-21":
+            data = merge(data, _parse(week), reservoirs)
+    assert data["values"]["week_ending"]["value"] == "2026-12-22"
+    assert data["reservoirs"]["Farmoor"] == {
+        "value": 98,
+        "week_ending": "2026-12-22",
+        "band": "notably high",
+        "change": 98 - HISTORY["2026-12-15"]["Farmoor"][0],
+    }
+
+
+def test_merge_keeps_what_a_week_leaves_out() -> None:
+    data = merge(EMPTY, _parse("2026-11-24"), HISTORY["2026-11-24"])
+    data = merge(data, _parse("2026-12-01"), HISTORY["2026-12-01"])  # no England total that week
+    assert data["values"]["england_percent"] == {"value": 60.2, "week_ending": "2026-11-24"}
+    assert data["values"]["week_ending"]["value"] == "2026-12-01"
+    assert merge(data, _parse("2026-11-24"), HISTORY["2026-11-24"]) is data  # never goes back
+
+
+def test_change_needs_the_week_before() -> None:
+    first = merge(EMPTY, _parse("2026-12-01"), HISTORY["2026-12-01"])
+    skipped = merge(first, _parse("2026-12-15"), HISTORY["2026-12-15"])
+    assert skipped["reservoirs"]["Farmoor"]["change"] is None
+    second = merge(first, _parse("2026-12-08"), HISTORY["2026-12-08"])
+    corrected = merge(second, _parse("2026-12-08"), HISTORY["2026-12-08"] | {"Farmoor": (50, "normal")})
+    assert corrected["reservoirs"]["Farmoor"]["change"] == 50 - HISTORY["2026-12-01"]["Farmoor"][0]

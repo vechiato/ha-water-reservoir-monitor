@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UK Water Reservoir Monitor",
+        "description": "Reservoir levels in England, from the Environment Agency's weekly report. No API key needed.",
+        "data": {
+          "reservoirs": "Reservoirs"
+        },
+        "data_description": {
+          "reservoirs": "Each one gets its own sensor. The figures for England as a whole are always included. You can change this later."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "UK Water Reservoir Monitor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "UK Water Reservoir Monitor",
+        "data": {
+          "reservoirs": "Reservoirs"
+        },
+        "data_description": {
+          "reservoirs": "Each one gets its own sensor. Removing one here removes its sensor."
+        }
+      }
+    }
+  },
+  "issues": {
+    "england_no_new_week": {
+      "title": "No new reservoir levels for England",
+      "description": "The last usable map is for the week ending {week_ending}, more than {days} days ago. The sensors keep those values.\n\nThe Environment Agency may have paused or ended its drought reports, or changed their layout. Check for an update to this integration."
+    }
+  }
+}

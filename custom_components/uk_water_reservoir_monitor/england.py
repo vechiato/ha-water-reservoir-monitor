@@ -1,9 +1,13 @@
-"""Environment Agency weekly drought report for England: parse. No Home Assistant imports, so it runs standalone."""
+"""Environment Agency weekly drought report for England: fetch and parse. No Home Assistant imports."""
 
 import datetime as dt
 import html
 import re
 
+import aiohttp
+
+API = "https://www.gov.uk/api/content"
+TIMEOUT = aiohttp.ClientTimeout(total=60)
 # The series is renamed when a new one starts ("July 2025 to March 2026", then "2026"), so its address
 # cannot be guessed. This GOV.UK collection lists them all.
 COLLECTION = "/government/collections/water-situation-reports-for-england"
@@ -55,6 +59,9 @@ _PERCENT = re.compile(
 )
 _GAP = re.compile(r"(\d+(?:\.\d+)?)(?:%| percentage points) (below|above) (?:the )?(?:long[- ]term )?(?:average|LTA)")
 _REGION = re.compile(r"(?:north|south|east|west|central)\w*(?:[- ](?:east|west))? England", re.IGNORECASE)
+# On the map because they supply England.
+IN_WALES = {"Dee System", "Vyrnwy", "Clywedog", "Elan Valley Group"}
+EMPTY: dict = {"map_url": None, "values": {}, "reservoirs": {}}
 MAX_LAG = dt.timedelta(days=14)  # reports come out 2 or 3 days after the week they cover
 
 
@@ -153,3 +160,67 @@ def counts_agree(reservoirs, report):
     return (report["under_50"] is None or under <= report["under_50"] <= up_to) and (
         report["exceptionally_low"] in (None, low)
     )
+
+
+async def _get(session, url):
+    resp = await session.get(url, timeout=TIMEOUT)
+    resp.raise_for_status()
+    return resp
+
+
+async def fetch_report(session):
+    """The newest report, parsed. LookupError if GOV.UK no longer lists one."""
+    if not (series := newest_series(await (await _get(session, API + COLLECTION)).json())):
+        raise LookupError("no drought report series in the GOV.UK collection")
+    if not (newest := newest_report(await (await _get(session, API + series)).json())):
+        raise LookupError(f"no reports in {series}")
+    url, period_end = newest
+    report = await (await _get(session, API + url)).json()
+    return parse_report(report["details"]["body"], period_end)
+
+
+async def fetch_map(session, url):
+    """The map as SVG text."""
+    return await (await _get(session, url)).text()
+
+
+def _change(old, percent, week):
+    """Points since the week before, or None if that week is not known."""
+    if not old:
+        return None
+    days = (week - dt.date.fromisoformat(old["week_ending"])).days
+    if days == 0:  # the same week, corrected
+        return None if old["change"] is None else old["change"] + percent - old["value"]
+    return percent - old["value"] if days == 7 else None
+
+
+def merge(old, report, reservoirs):
+    """Last good values after a report. Every value keeps the week it is from, so it can outlive later weeks.
+
+    `reservoirs` comes from read_map(), or is None if the map was not used. JSON-safe, as this is what gets stored.
+    """
+    week = report["week_ending"]
+    if week is None or any(week.isoformat() < v["week_ending"] for v in old["values"].values()):
+        return old
+    new = {"map_url": old["map_url"], "values": {**old["values"]}, "reservoirs": {**old["reservoirs"]}}
+
+    def value(v, **extra):
+        return {"value": v, "week_ending": week.isoformat(), **extra}
+
+    for key in ("england_percent", "vs_average_points"):
+        if report[key] is not None:
+            new["values"][key] = value(report[key])
+    if reservoirs:
+        new["map_url"] = report["map_url"]
+        new["values"]["week_ending"] = value(week.isoformat())
+        for name, (percent, band) in reservoirs.items():
+            if percent is not None:
+                change = _change(old["reservoirs"].get(name), percent, week)
+                new["reservoirs"][name] = value(percent, band=band, change=change)
+        percents = [p for p, _ in reservoirs.values()]
+        if None not in percents:
+            new["values"]["under_50"] = value(sum(p < 50 for p in percents))
+            new["values"]["exceptionally_low"] = value(
+                sum(band == "exceptionally low" for _, band in reservoirs.values())
+            )
+    return new

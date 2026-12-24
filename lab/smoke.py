@@ -1,37 +1,58 @@
-"""Lab smoke test: newest live report and map, read by the lab's own Python, Pillow and numpy.
-
-podman exec -i -w /config hass-lab python3 - < lab/smoke.py
-"""
+"""Lab smoke test. Run inside the container: podman exec -i -e PW=... hass-lab python3 - < lab/smoke.py"""
 
 import asyncio
-import sys
+import os
 
 import aiohttp
 
-sys.path.insert(0, "/config")
-from custom_components.uk_water_reservoir_monitor import england, map_reader
+BASE, CLIENT, PW = "http://localhost:8123", "http://localhost:8123/", os.environ["PW"]
+DOMAIN = "uk_water_reservoir_monitor"
 
-API = "https://www.gov.uk/api/content"
+
+async def token(s):
+    r = await s.post(
+        f"{BASE}/api/onboarding/users",
+        json={"client_id": CLIENT, "name": "Lab", "username": "lab", "password": PW, "language": "en"},
+    )
+    if r.status == 200:
+        code = (await r.json())["auth_code"]
+    else:  # already onboarded: normal login flow
+        flow = {"client_id": CLIENT, "handler": ["homeassistant", None], "redirect_uri": CLIENT}
+        f = await (await s.post(f"{BASE}/auth/login_flow", json=flow)).json()
+        login = {"username": "lab", "password": PW, "client_id": CLIENT}
+        code = (await (await s.post(f"{BASE}/auth/login_flow/{f['flow_id']}", json=login)).json())["result"]
+    grant = {"grant_type": "authorization_code", "code": code, "client_id": CLIENT}
+    return (await (await s.post(f"{BASE}/auth/token", data=grant)).json())["access_token"]
 
 
 async def main():
-    async with aiohttp.ClientSession(raise_for_status=True) as s:
+    async with aiohttp.ClientSession() as s:
+        h = {"Authorization": f"Bearer {await token(s)}"}
+        for step, body in [
+            ("core_config", {}),
+            ("analytics", {}),
+            ("integration", {"client_id": CLIENT, "redirect_uri": CLIENT}),
+        ]:
+            await s.post(f"{BASE}/api/onboarding/{step}", json=body, headers=h)
 
-        async def get(path):
-            async with s.get(API + path) as r:
-                return await r.json()
+        entries = await (await s.get(f"{BASE}/api/config/config_entries/entry", headers=h)).json()
+        entry = next((e for e in entries if e["domain"] == DOMAIN), None)
+        if not entry:
+            flows = f"{BASE}/api/config/config_entries/flow"
+            f = await (await s.post(flows, json={"handler": DOMAIN}, headers=h)).json()
+            print("flow step:", f.get("type"), f.get("step_id"), f.get("errors"))
+            f = await (await s.post(f"{flows}/{f['flow_id']}", json={}, headers=h)).json()
+            print("flow result:", f.get("type"), f.get("title"))
+            entry = f["result"]
+            await asyncio.sleep(5)
+        print("entry state:", entry.get("state"))
 
-        series = england.newest_series(await get(england.COLLECTION))
-        url, end = england.newest_report(await get(series))
-        report = england.parse_report((await get(url))["details"]["body"], end)
-        print(url, report, sep="\n")
-        async with s.get(report["map_url"]) as r:
-            svg = await r.text()
-    reservoirs = map_reader.read_map(svg, map_reader.load_samples())
-    for name, (percent, band) in reservoirs.items():
-        print(f"  {name:26}{percent}%  {band}")
-    print("unread:", sum(p is None for p, _ in reservoirs.values()))
-    print("counts agree:", england.counts_agree(reservoirs, report))
+        states = await (await s.get(f"{BASE}/api/states", headers=h)).json()
+        for st in sorted(states, key=lambda x: x["entity_id"]):
+            if st["entity_id"].startswith("sensor.england_reservoirs"):
+                a = st["attributes"]
+                extra = {k: a.get(k) for k in ("band", "change", "week_ending")}
+                print(f"  {st['entity_id']:50} {st['state']:>12} {a.get('unit_of_measurement', ''):10} {extra}")
 
 
 asyncio.run(main())

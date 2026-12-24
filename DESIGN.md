@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 Build order: England first, then Scotland before the first public release. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: 24 December 2026. England parsers written, no Home Assistant code yet.
+Status: 24 December 2026. England sensors work. History, dashboard and Scotland are next.
 
 ## Countries
 
@@ -51,7 +51,7 @@ Tested on every weekly map from 21 July to 22 December 2026 (23 weeks).
 3. **Reservoirs under 50%** (count, from the map)
 4. **Reservoirs exceptionally low** (count, from the map)
 5. **Week ending** (date)
-6. **One per chosen reservoir** (%), with attributes `band`, `change` and `week_ending`
+6. **One per chosen reservoir** (%), with attributes `band`, `change` and `week_ending`. `change` is in points since the week before, and empty if that week is missing
 
 ### Scotland
 
@@ -64,7 +64,7 @@ There is no "days of cover" for any country. Water is not pooled nationally, so 
 
 ## Setup
 
-1. Choose countries. Default: England.
+1. Choose countries. Default: England. This step arrives with Scotland: until then there is only one choice.
 2. If England is chosen, pick reservoirs from the list of 31. Default: Lower Thames Group and Lower Lee Group.
 
 Both can be changed later under Configure.
@@ -72,8 +72,8 @@ Both can be changed later under Configure.
 ## Update cycle (England)
 
 1. Every 12 hours, get the "Water situation reports for England" collection from the GOV.UK content API, pick the newest "Dry weather and drought in England" series, and get its report index.
-2. If there is a new report, get its JSON. Take the week ending date from the map caption, not the file name, because file names vary. If the caption is missing or has no date (1 and 8 December 2026), use "week ending" in the text, but only if the text names a single week. Otherwise discard the week.
-3. Download the SVG whose file name contains "reservoir", decode the PNG and read it off the event loop.
+2. Get the newest report's JSON. It is small, so it is read every time, which also picks up corrections. Take the week ending date from the map caption, not the file name, because file names vary. If the caption is missing or has no date (1 and 8 December 2026), use "week ending" in the text, but only if the text names a single week. Otherwise discard the week.
+3. If the map address has changed, download the SVG whose file name contains "reservoir", decode the PNG and read it off the event loop.
 4. Run the checks below, then publish.
 
 ## Checks before publishing (England)
@@ -90,7 +90,9 @@ Both can be changed later under Configure.
 
 England figures are handled separately: if the text does not state them, or states two different values, they keep their last value and date. They are never calculated from the map, because the map has no capacities.
 
-If no new week arrives for 21 days, raise a Home Assistant repair notice.
+Last good values are stored, so they survive a restart even when GOV.UK is down.
+
+If the last good map is more than 42 days old, raise a Home Assistant repair notice.
 
 ## History
 
@@ -116,7 +118,7 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 | Risk | Handling |
 |---|---|
 | The report address contains "2026", so it will probably change in January. The previous one was "july-2025-to-march-2026", so it cannot be guessed | The series is found through the GOV.UK collection, which lists both. Check when the first 2027 report appears |
-| Reports may end when the drought does. In winter 2025 to 2026 they came up to five weeks apart, so 21 days would raise false repair notices | Settle the repair delay in milestone 2. The monthly EA report is a possible later source |
+| Reports may end when the drought does. In winter 2025 to 2026 they came up to five weeks apart | The repair notice waits 42 days. The monthly EA report is a possible later source |
 | No weekly map so far shows 100%, or a single digit | 100 is supported but proven only on the monthly map. A single digit stays unread and keeps the last value |
 | Scottish Water changes its page, or its reuse terms do not allow this | Scotland keeps its last good week. Check the terms before release |
 | The EA redraws the map or publishes a vector file again | Checks fail, last good week is kept |
