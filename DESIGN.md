@@ -127,7 +127,8 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 
 After the first release, pre-select reservoirs at setup from the home location already stored in Home Assistant. The lookup is local, so the location never leaves the house.
 
-- Boundaries: Environment Agency "Water Resource Zones", simplified. Confirm the licence allows shipping them first, and stop if it does not.
+- Boundaries: Environment Agency "Water Resource Zones", simplified. Licence checked 24 December 2026: Open Government Licence, no usage restrictions, credit required. The guide says it is not meant for property-level lookups, so a suggestion is for an area, never an address. At 500 m simplification about 1% of land points fall in a different zone.
+- Draft table: `docs/zone_reservoirs.csv`, with a source for each row. `inferred` rows need a direct source before release. Zones not listed have not been researched and get no suggestion.
 - Zone to reservoir table: built from water company plans. A zone with no clear link stays blank.
 - Worded as "Suggested for your area", never "your reservoir": supplies are blended, and some areas use mostly groundwater. No match means no suggestion.
 
