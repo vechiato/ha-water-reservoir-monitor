@@ -41,7 +41,9 @@ There is no "days of supply left" sensor. Water is not pooled nationally, so a n
 
 ### Which reservoir supplies my home?
 
-The integration can't tell you. Most homes get a blend from several sources, and many areas use mostly groundwater. Your water company's website is the best place to look.
+The integration can't tell you for certain, but setup suggests reservoirs for your area. It looks up your Home Assistant home location in the Environment Agency's water resource zones, then pre-selects the reservoirs that the water company's own plan links to that zone. The lookup runs on your Home Assistant, so your location is not sent anywhere.
+
+Treat it as a starting point. Most homes get a blend from several sources, and a large zone can list reservoirs far from you. There is no suggestion if your area uses mostly groundwater, or if its link to a reservoir has not been confirmed yet. The links and their sources are in [`docs/zone_reservoirs.csv`](https://github.com/vechiato/ha-water-reservoir-monitor/blob/main/docs/zone_reservoirs.csv).
 
 ### How the values are read
 
@@ -66,7 +68,7 @@ Charts start out full: history from June 2026 (July 2026 for single reservoirs) 
 
 ## Choosing reservoirs
 
-You pick reservoirs during setup, and can change them later under **Configure**. A reservoir you add gets its history too. Removing one removes its sensor.
+You pick reservoirs during setup, starting from any suggested for your area, and can change them later under **Configure**. A reservoir you add gets its history too. Removing one removes its sensor.
 
 <img src="https://raw.githubusercontent.com/vechiato/ha-water-reservoir-monitor/main/docs/images/setup.png" alt="Configure dialog with the chosen reservoirs" width="480">
 
@@ -119,4 +121,4 @@ podman restart hass-lab                                            # after code 
 
 ## Licence
 
-The code is under the MIT licence. Reservoir data contains public sector information from the Environment Agency, licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). This project is not affiliated with the Environment Agency.
+The code is under the MIT licence. Reservoir data contains public sector information from the Environment Agency, licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Water resource zones: contains Environment Agency information © Environment Agency and/or database rights. Some information used in this dataset is © water companies. © Crown copyright and database rights 2025 AC0000807064. This project is not affiliated with the Environment Agency.

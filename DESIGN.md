@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 The first release is England only. Scotland follows if Scottish Water allows it. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: v0.1.0, 24 December 2026. England is complete. Scotland is on hold.
+Status: v0.1.1, 24 December 2026. England is complete. Scotland is on hold.
 
 ## Countries
 
@@ -123,13 +123,12 @@ Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadab
 | Scottish Water refuses automated requests (checked 24 December 2026: 403 to Home Assistant's own client, for the page, `robots.txt` and documents). Its publication guide seems to allow accurate, credited copying, but this was only seen in a search result. No open dataset of the levels was found | Do not build it, and do not disguise the client. Ask Scottish Water for permission and a feed. Once it works, a page change keeps the last good week |
 | The EA redraws the map or publishes a vector file again | Checks fail, last good week is kept |
 
-## Later: suggested reservoirs
+## Suggested reservoirs
 
-After the first release, pre-select reservoirs at setup from the home location already stored in Home Assistant. The lookup is local, so the location never leaves the house.
+Since v0.1.1, setup pre-selects reservoirs from the home location already stored in Home Assistant. The lookup is local, so the location never leaves the house.
 
-- Boundaries: Environment Agency "Water Resource Zones", simplified. Licence checked 24 December 2026: Open Government Licence, no usage restrictions, credit required. The guide says it is not meant for property-level lookups, so a suggestion is for an area, never an address. At 500 m simplification about 1% of land points fall in a different zone.
-- Draft table: `docs/zone_reservoirs.csv`, with a source for each row. `inferred` rows need a direct source before release. Zones not listed have not been researched and get no suggestion.
-- Zone to reservoir table: built from water company plans. A zone with no clear link stays blank.
+- Boundaries: Environment Agency "Water Resource Zones", simplified. Licence checked 24 December 2026: Open Government Licence, no usage restrictions, credit required. The guide says it is not meant for property-level lookups, so a suggestion is for an area, never an address. `lab/build_zones.py` simplifies them to 250 m, which moves under 1% of land points to another zone.
+- Table: `docs/zone_reservoirs.csv`, with a source for each row. Only `stated` rows ship; `inferred` rows need a direct source first. Zones not listed have not been researched and get no suggestion.
 - Worded as "Suggested for your area", never "your reservoir": supplies are blended, and some areas use mostly groundwater. No match means no suggestion.
 
 ## Not in version 1

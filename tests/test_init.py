@@ -13,13 +13,14 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.uk_water_reservoir_monitor import map_reader
-from custom_components.uk_water_reservoir_monitor.const import DEFAULT_RESERVOIRS, DOMAIN
+from custom_components.uk_water_reservoir_monitor.const import DOMAIN
 from custom_components.uk_water_reservoir_monitor.coordinator import STALE_ISSUE
 from custom_components.uk_water_reservoir_monitor.england import API, COLLECTION
 from custom_components.uk_water_reservoir_monitor.history import UNITS
 
 from .conftest import FIX
 
+LONDON = ["Lower Thames Group", "Lower Lee Group"]
 E = "sensor.england_reservoirs_"
 STORE = f"{DOMAIN}.england"
 
@@ -31,7 +32,7 @@ def setup(recorder_mock: None, enable_custom_integrations: None, freezer: Frozen
 
 @pytest.fixture
 def entry(hass: HomeAssistant) -> MockConfigEntry:
-    reservoirs = [*DEFAULT_RESERVOIRS, "Vyrnwy", "Farmoor"]
+    reservoirs = [*LONDON, "Vyrnwy", "Farmoor"]
     # History already imported, so these tests only see the regular update.
     entry = MockConfigEntry(domain=DOMAIN, data={"imported": [*UNITS, *reservoirs]}, options={"reservoirs": reservoirs})
     entry.add_to_hass(hass)
@@ -60,13 +61,21 @@ async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     await hass.async_block_till_done()
 
 
-async def test_user_flow(hass: HomeAssistant, gov_uk: Callable) -> None:
+@pytest.mark.parametrize(
+    ("home", "reservoirs"),
+    [((51.5074, -0.1278), LONDON), ((52.2053, 0.1218), []), ((52.3731, 4.8903), [])],
+    ids=["London", "Cambridge", "Amsterdam"],
+)
+async def test_user_flow(
+    hass: HomeAssistant, gov_uk: Callable, home: tuple[float, float], reservoirs: list[str]
+) -> None:
     gov_uk()
+    hass.config.latitude, hass.config.longitude = home
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] is FlowResultType.FORM
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["options"] == {"reservoirs": DEFAULT_RESERVOIRS}
+    assert result["options"] == {"reservoirs": reservoirs}
 
 
 async def test_sensors(hass: HomeAssistant, entry: MockConfigEntry, gov_uk: Callable, hass_storage: dict) -> None:

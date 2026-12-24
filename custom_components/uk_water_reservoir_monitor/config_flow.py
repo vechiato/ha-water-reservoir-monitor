@@ -10,9 +10,10 @@ from homeassistant.helpers.selector import (
 )
 import voluptuous as vol
 
-from .const import CONF_RESERVOIRS, DEFAULT_RESERVOIRS, DOMAIN
+from .const import CONF_RESERVOIRS, DOMAIN
 from .map_reader import CENTRES
 from .sensor import label
+from .zones import suggest
 
 
 # Any, not vol.Schema: HA >= 2026.10 types data_schema as probatio.Schema, which older HA does not have.
@@ -38,7 +39,9 @@ class ReservoirMonitorFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(title="UK Water Reservoir Monitor", data={}, options=user_input)
-        return self.async_show_form(step_id="user", data_schema=_schema(DEFAULT_RESERVOIRS))
+        home = self.hass.config
+        suggested = await self.hass.async_add_executor_job(suggest, home.latitude, home.longitude)
+        return self.async_show_form(step_id="user", data_schema=_schema(suggested))
 
     @staticmethod
     @callback
