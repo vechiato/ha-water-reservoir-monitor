@@ -4,7 +4,7 @@ UK reservoir levels in Home Assistant, kept separate by country and built like `
 
 The first release is England only. Scotland follows if Scottish Water allows it. Wales and Northern Ireland follow only if a dependable source turns up.
 
-Status: v0.1.3, 24 December 2026. England is complete. Scotland is on hold.
+Status: v0.1.4, 29 December 2026. England is complete. Scotland is on hold.
 
 ## Countries
 
@@ -109,7 +109,7 @@ Built-in cards only, one section per chosen country. England: gauge, tiles and b
 - `digits.json`: digit samples.
 - The rest follows the gas integration.
 
-Uses Pillow and numpy. Both are in the HA container (2026.12.3: Pillow 13.0.0, numpy 2.3.2). numpy is not a core requirement, so other install types may lack it.
+Uses Pillow and numpy. Both are in the HA container (2026.12.3: Pillow 13.0.0, numpy 2.3.2). numpy is not a core requirement, so `manifest.json` lists it, unpinned, and Home Assistant installs it where it is missing.
 
 Tests: all 23 maps as fixtures, plus a moved layout, a wrong colour, an unreadable digit and a missing England total.
 

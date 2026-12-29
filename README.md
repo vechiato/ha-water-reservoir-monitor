@@ -2,7 +2,7 @@
 
 Reservoir levels for England in Home Assistant: how full the country's reservoirs are, how that compares with the average for the time of year, and a sensor for each reservoir you choose.
 
-Data comes from the Environment Agency's weekly [drought report](https://www.gov.uk/government/collections/water-situation-reports-for-england). You don't need an API key. Built for HA Container. It adds no pip packages and makes no Supervisor calls.
+Data comes from the Environment Agency's weekly [drought report](https://www.gov.uk/government/collections/water-situation-reports-for-england). You don't need an API key. Built for HA Container. It makes no Supervisor calls.
 
 ![UK Reservoirs dashboard](https://raw.githubusercontent.com/vechiato/ha-water-reservoir-monitor/main/docs/images/dashboard.png)
 
@@ -81,8 +81,6 @@ Requires Home Assistant 2025.11 or newer.
 **HACS:** open the three-dot menu, select **Custom repositories**, and add `https://github.com/vechiato/ha-water-reservoir-monitor` as an integration. Install it, restart Home Assistant, then add **UK Water Reservoir Monitor** under Settings → Devices & services.
 
 **Manual:** copy `custom_components/uk_water_reservoir_monitor/` into your `config/custom_components/` folder, restart Home Assistant, then add **UK Water Reservoir Monitor** under Settings → Devices & services.
-
-It needs numpy, which the Home Assistant container includes. Other install types may not have it.
 
 ## Updating
 

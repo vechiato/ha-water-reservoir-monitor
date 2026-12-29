@@ -7,7 +7,7 @@ Home Assistant custom integration for UK reservoir levels, one device per countr
 - Design before code. If something in `DESIGN.md` turns out wrong, propose the change and update the file before coding around it.
 - Never publish a guessed number. If a value cannot be read safely, keep the last good one with its date.
 - Follow `../ha-gas-storage-monitor` for structure, tooling, tests, CI and release. Do not copy its gas logic.
-- No extra pip packages, no Supervisor calls. It must work on HA Container.
+- No pip packages beyond numpy, which `manifest.json` lists. No Supervisor calls. It must work on HA Container.
 - Parsers have no Home Assistant imports. Image decoding runs in the executor.
 - Keep countries independent: one parser and one coordinator each. No UK total.
 - Documentation is concise and uses no em dashes.
