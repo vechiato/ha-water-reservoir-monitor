@@ -76,9 +76,11 @@ You pick reservoirs during setup, starting from any suggested for your area, and
 
 Requires Home Assistant 2025.11 or newer.
 
-**Marketplace** (Settings → Marketplace): select **Add from link** and paste `https://github.com/vechiato/ha-water-reservoir-monitor`. Open **UK Water Reservoir Monitor**, select **Install**, then **Set up**.
+**Marketplace** (Settings → Marketplace): search for **UK Water Reservoir Monitor**, select **Install**, then **Set up**.
 
-**HACS:** open the three-dot menu, select **Custom repositories**, and add `https://github.com/vechiato/ha-water-reservoir-monitor` as an integration. Install it, restart Home Assistant, then add **UK Water Reservoir Monitor** under Settings → Devices & services.
+**HACS:** search for **UK Water Reservoir Monitor**, install it, restart Home Assistant, then add it under Settings → Devices & services.
+
+**Not in the search results?** In Marketplace, select **Add from link** and paste `https://github.com/vechiato/ha-water-reservoir-monitor`. In HACS, open the three-dot menu, select **Custom repositories**, and add the same link as an integration.
 
 **Manual:** copy `custom_components/uk_water_reservoir_monitor/` into your `config/custom_components/` folder, restart Home Assistant, then add **UK Water Reservoir Monitor** under Settings → Devices & services.
 
