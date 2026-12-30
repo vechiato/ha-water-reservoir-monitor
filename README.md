@@ -37,6 +37,8 @@ All sensors belong to one device, **England reservoirs**. The entity IDs below a
 
 Every sensor except Week ending has a `week_ending` attribute: the week its value is from.
 
+**When it updates:** the Environment Agency usually publishes on Fridays, with levels for the week ending the Tuesday before. Reports can come early, late or not at all around holidays, and in winter they can be several weeks apart. The integration checks every 12 hours and keeps the last values until a new report is out.
+
 There is no "days of supply left" sensor. Water is not pooled nationally, so a national figure would mislead.
 
 ### Which reservoir supplies my home?
